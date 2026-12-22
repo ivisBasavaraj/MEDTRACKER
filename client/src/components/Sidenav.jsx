@@ -5,7 +5,7 @@ import { CgLogOut } from "react-icons/cg";
 import { useLogout } from "../hooks/useLogout";
 import { BsInfoCircle } from "react-icons/bs";
 import { GiMedicines } from "react-icons/gi";
-import { FaRegHospital } from "react-icons/fa";
+import { FaRegHospital, FaHeartbeat } from "react-icons/fa";
 import { TbReport } from "react-icons/tb";
 import { MdPersonSearch } from "react-icons/md";
 import { Tooltip, OverlayTrigger } from "react-bootstrap";
@@ -60,6 +60,15 @@ const Sidenav = () => {
         >
           <Link to="/reports" onClick={scrollToTop}>
             <TbReport />
+          </Link>
+        </OverlayTrigger>
+
+        <OverlayTrigger
+          placement="right"
+          overlay={<Tooltip>BP &amp; Falls</Tooltip>}
+        >
+          <Link to="/vitals" onClick={scrollToTop}>
+            <FaHeartbeat />
           </Link>
         </OverlayTrigger>
 

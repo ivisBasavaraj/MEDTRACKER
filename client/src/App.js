@@ -19,6 +19,7 @@ import { useAuthContext } from "./hooks/useAuthContext";
 import Contact  from "./pages/Contact";
 import Reports from "./pages/Reports";
 import Logs from "./pages/Logs";
+import Vitals from "./pages/Vitals";
 
 
 const App = () => {
@@ -89,6 +90,10 @@ const App = () => {
 				<Route
 					path="/reports"
 					element={user ? <Reports /> : <Navigate to="/login" />}
+				/>
+				<Route
+					path="/vitals"
+					element={user ? <Vitals /> : <Navigate to="/login" />}
 				/>
         <Route path="/error" element={<ErrorPage />} />
         <Route path="*" element={<ErrorPageLink />} />

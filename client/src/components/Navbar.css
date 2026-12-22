@@ -1,156 +1,122 @@
-.nav-container{
-  display:flex;
-  align-items: center;
-  justify-content: center;
-  /* background-color: rgb(39,33,33); */
-  background-color: rgb(255, 255, 255);
-  width: 100%;
-  z-index: 10;
-  /* margin-bottom: 20px; */
-  box-shadow: 0px 0px 10px black;
+.nav-container {
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	width: 100%;
+	background: rgba(255, 255, 255, 0.92);
+	backdrop-filter: blur(12px);
+	border-bottom: 1px solid #e2e8f0;
+	box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
 }
 
-.heading{
-  font-size: 40px;
-  color:rgb(4, 4, 4);
+.nav-inner {
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 0.75rem 1.5rem;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
 }
 
-.logo{
-  width: 50px;
-  height: 50px;
-  margin: 0px 5px 0px 10px ;
-  color:rgb(114, 100, 238);
-  background-color: rgb(255, 255, 255);
-  padding: 2px;
-  border-radius: 10%; 
-
+.nav-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.65rem;
+	text-decoration: none;
+	color: #0f172a;
 }
 
-.heading{
-  font-family:'Franklin Gothic Regular', 'Arial Narrow', Arial, sans-serif;
+.nav-brand:hover {
+	color: #0d6efd;
 }
 
-.navbar-buttons{
-  margin:0px 0px 0px auto;
-  /* display: flex; */
-  text-decoration: none;
-  height: max-content;
-  font-size: small;
+.nav-brand-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	border-radius: 10px;
+	background: linear-gradient(135deg, #0d6efd 0%, #0ea5e9 100%);
+	color: #ffffff;
+	font-size: 1.15rem;
+	box-shadow: 0 4px 12px rgba(13, 110, 253, 0.25);
 }
 
-
-
-#login-button, #register-button{
-  width:70px;
-  height: 50px;
-  transition: all 0.3s;
+.nav-brand-text {
+	font-size: 1.25rem;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
-#login-button{
-  border-radius: 50px 0px 0px 50px;
-  border-right: 2px solid black;
+.nav-actions {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	flex-wrap: nowrap;
 }
 
-#login-button:hover{
-  scale: 105%;
-  transition: all 0.2s;
-  translate: -3px 0px;
+.nav-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.48rem 1rem;
+	border-radius: 999px;
+	font-size: 0.9rem;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+	border: 1px solid transparent;
+	transition: all 0.18s ease;
+	white-space: nowrap;
+	font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
-#register-button{
-  border-left: 2px solid black;
-  margin-right:20px;
+.nav-btn-primary {
+	background: linear-gradient(135deg, #0d6efd 0%, #2563eb 100%);
+	color: #ffffff;
+	box-shadow: 0 4px 12px rgba(13, 110, 253, 0.22);
 }
 
-#register-button:hover{
-  scale: 105%;
-  transition: all 0.2s;
-  translate: 3px 0px;
+.nav-btn-primary:hover {
+	color: #ffffff;
+	transform: translateY(-1px);
+	box-shadow: 0 6px 16px rgba(13, 110, 253, 0.3);
 }
 
-#login-button:active, #register-button:active{
-  opacity: 80%;
-  scale:100%
+.nav-btn-outline {
+	background: #ffffff;
+	color: #0f172a;
+	border-color: #cbd5e1;
 }
 
-#logout-button{
-  border-radius: 0px 40px 40px 0px;
-  padding: 12px 10px;
-  background-color: white;
-  color:red;
-  border-color: white;
-  transition: all 0.3s;
-  margin-right: 20px;
+.nav-btn-outline:hover {
+	color: #0d6efd;
+	border-color: #0d6efd;
+	background: #f0f7ff;
 }
 
-#logout-button:hover{
-  scale:105%;
-  translate: 3px 0px;
-  transition: all 0.3s;
-  
+.nav-btn-ghost {
+	background: #f8fafc;
+	color: #dc2626;
+	border-color: #fee2e2;
 }
 
-#logout-button:active{
-  /* scale:95%; */
-  background-color: rgb(195, 0, 0);
-  border-color: rgb(39,33,33);
-  color:white;
-  transition: all 0.3s;
-  
+.nav-btn-ghost:hover {
+	background: #fef2f2;
+	border-color: #fca5a5;
 }
 
-#dashboard-button{
-  color:rgb(0, 60, 171);
-  padding: 12px 2px;
-  border-radius: 40px 0px 0px 40px;
-  transition: all 0.3s;
-  border-color: rgb(0, 60, 171);
-  margin-right: 5px;
-  /* margin-right: 27px; */
-}
-
-#dashboard-button:hover{
-  scale:105%;
-  background-color: white;
-  translate: -3px 0px;
-  transition: all 0.3s;
-}
-
-#dashboard-button:active{
-  background-color: rgb(0, 89, 255);
-  color:white;
-}
-
-
-
-
-  
-
-
-
-
-
-
-@media screen and (max-width:480px) {
-  .heading{
-    font-size: xx-large;
-  }
-
-  #to-dashboard span{
-    display: none;
-  }
-
-  #to-logout span{
-    display: none;
-  }
-
-  .navbar-button-container > button{
-    max-height:2rem;
-  }
-
-  #logout-button{
-    margin:2px;
-    padding:5px 3px;
-  }
-  
+@media screen and (max-width: 640px) {
+	.nav-inner {
+		padding: 0.65rem 1rem;
+	}
+	.nav-btn-label {
+		display: none;
+	}
+	.nav-brand-text {
+		font-size: 1.05rem;
+	}
 }

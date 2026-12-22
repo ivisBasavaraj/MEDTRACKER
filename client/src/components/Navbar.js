@@ -3,11 +3,10 @@ import "./Navbar.css";
 import { Link } from "react-router-dom";
 import { useLogout } from "../hooks/useLogout";
 import { useAuthContext } from "../hooks/useAuthContext";
-import { Button } from "react-bootstrap";
-import { FiLogOut } from 'react-icons/fi'
-import { MdDashboard } from 'react-icons/md'
-import { GrCatalog } from "react-icons/gr";
+import { FiLogOut } from "react-icons/fi";
+import { MdDashboard } from "react-icons/md";
 import { BsLayoutTextSidebarReverse } from "react-icons/bs";
+import { FaHeartbeat } from "react-icons/fa";
 
 const Navbar = (props) => {
 	const { logout } = useLogout();
@@ -18,57 +17,49 @@ const Navbar = (props) => {
 	};
 
 	return (
-		<>
-			<div className="nav-container">
-				<a href="/">
-					<img src="https://dynamic.design.com/asset/logo/4b3bf50e-eaab-4f18-a2f0-d430dc89289b/logo-search-grid-2x?logoTemplateVersion=2&v=638640639628930000&text=Healthwelth&colorpalette=grayscale" className="logo" alt="website logo" />
-				</a>
-				<div className="heading">Cresta Health
-					
-				</div>
-				<div className="navbar-buttons">
+		<header className="nav-container">
+			<div className="nav-inner">
+				<Link to="/" className="nav-brand">
+					<span className="nav-brand-icon">
+						<FaHeartbeat />
+					</span>
+					<span className="nav-brand-text">Cresta Health</span>
+				</Link>
 
+				<nav className="nav-actions">
+					{props.buttons && !user && (
+						<>
+							<Link to="/login" className="nav-btn nav-btn-outline">
+								Sign In
+							</Link>
+							<Link to="/register" className="nav-btn nav-btn-primary">
+								Get Started
+							</Link>
+						</>
+					)}
 
-					<div>
-						
-						{props.buttons && !user && (
-							<>
-								<Link to={"/login"}>
-									<img
-										src="https://ik.imagekit.io/medpal/login.webp?updatedAt=1683913603920"
-										id="login-button"
-										alt="login"
-									/>
+					{props.buttons && user && (
+						<>
+							{props.LogButton && (
+								<Link to="/logs" className="nav-btn nav-btn-outline" title="Medicine Logs">
+									<BsLayoutTextSidebarReverse />
+									<span className="nav-btn-label">Logs</span>
 								</Link>
-								<Link to={"/register"}>
-									<img
-										src="https://ik.imagekit.io/medpal/register.webp?updatedAt=1683913606398"
-										id="register-button"
-										alt="register"
-									/>
-								</Link>
-							</>
-						)}
-				
-
-						{props.buttons && user && (
-							<>
-							
-							<div className="d-flex justify-content-center align-items-center gap-2 navbar-button-container">
-								{props.LogButton && <Link to='/logs'><Button variant="light"><BsLayoutTextSidebarReverse/></Button></Link>}
-								<Link to={'/dashboard'} className="navbar-buttons" > <Button variant="light" className="navbar-buttons" id="to-dashboard"><span>Dashboard</span>  <MdDashboard /></Button></Link>
-								<div>
-								<Button variant="light" className="navbar-buttons" id="to-logout" onClick={handleClick}><span>Log out</span>  <FiLogOut /></Button>
-								</div>
-								</div>
-							</>
-						)
-						}
-						
-					</div>
-				</div>
+							)}
+							<Link to="/dashboard" className="nav-btn nav-btn-primary" id="to-dashboard">
+								<MdDashboard />
+								<span className="nav-btn-label">Dashboard</span>
+							</Link>
+							<button type="button" className="nav-btn nav-btn-ghost" id="to-logout" onClick={handleClick}>
+								<FiLogOut />
+								<span className="nav-btn-label">Log out</span>
+							</button>
+						</>
+					)}
+				</nav>
 			</div>
-		</>
+		</header>
 	);
 };
+
 export default Navbar;

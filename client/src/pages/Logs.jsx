@@ -18,7 +18,7 @@ const {user} = useAuthContext();
 		let config = {
 			method: "get",
 			maxBodyLength: Infinity,
-			url: `https://medpal-backend.onrender.com/api/logs`,
+			url: `http://localhost:4000/api/logs`,
 			headers: {
 				"Content-Type": "application/json",
 				Authorization: `Bearer ${user.token}`

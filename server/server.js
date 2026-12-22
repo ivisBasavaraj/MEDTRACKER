@@ -3,6 +3,7 @@ require("dotenv").config();
 
 //require express to create and configure our HTTP server
 const express = require("express");
+const path = require("path");
 const app = express();
 const cors = require("cors");
 app.use(cors());
@@ -15,9 +16,13 @@ const doctorRoutes = require("./routes/doctorRoutes");
 const labCountRoutes = require("./routes/labCountRoutes.js");
 const userRoutes = require("./routes/userRoutes");
 const reportsStoreRoutes = require("./routes/reportsStoreRoutes");
+const streakRoutes = require("./routes/streakRoutes");
+const logRoutes = require("./routes/logRoutes");
+const vitalsRoutes = require("./routes/vitalsRoutes");
 
 // middleware
 app.use(express.json());
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 app.use((req, res, next) => {
 	console.log(req.path, req.method);
@@ -31,6 +36,9 @@ app.use("/api/doctors", doctorRoutes);
 app.use("/api/labCounts", labCountRoutes);
 app.use("/api/user", userRoutes);
 app.use("/api/reportsStore", reportsStoreRoutes);
+app.use("/api/streaks", streakRoutes);
+app.use("/api/logs", logRoutes);
+app.use("/api/vitals", vitalsRoutes);
 
 // connect to db
 mongoose

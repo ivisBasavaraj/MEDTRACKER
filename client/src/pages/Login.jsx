@@ -1,95 +1,80 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import "../App.css";
-import { Container, Row, Col, Button, Form } from "react-bootstrap";
+import { Form } from "react-bootstrap";
+import { FaArrowRight } from "react-icons/fa";
 import { useLogin } from "../hooks/useLogin";
 import Navbar from "../components/Navbar";
+import authIllustration from "../assets/auth-illustration.jpg";
+import "./auth.css";
 
-export const Login = (props) => {
-  const [email, setEmail] = useState("");
-  const [pass, setPass] = useState("");
-  const { login, error, isLoading } = useLogin();
+export const Login = () => {
+	const [email, setEmail] = useState("");
+	const [pass, setPass] = useState("");
+	const { login, error, isLoading } = useLogin();
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+	const handleSubmit = async (e) => {
+		e.preventDefault();
+		await login(email, pass);
+	};
 
-    await login(email, pass);
-    if (error) {
-      console.log(error);
-    }
-  };
+	return (
+		<>
+			<Navbar buttons={true} />
+			<div className="auth-page">
+				<div className="auth-card">
+					<aside className="auth-brand-panel">
+						<img
+							src={authIllustration}
+							alt="Doctor and patient with health monitoring icons"
+							className="auth-illustration"
+						/>
+					</aside>
 
-  return (
-    <>
-        <Navbar />
-      <div className="outer-container">
-        <Container className="login-container">
-          <Row>
-            <Col md="6" className="login-img">
-              <img src="https://ik.imagekit.io/medpal/6333040.webp?updatedAt=1683912866695" alt="Login" />
-            </Col>
-            <Col md="6" className="login">
-              <Form onSubmit={handleSubmit} className="w-100">
-                <Form.Group>
-                  <h3 className="mt-4 text-center">Welcome Back!</h3>
-                  <h5 className="mb-3 text-center">Login to your Account </h5>
-                </Form.Group>
-                <Form.Group className="mb-3" controlId="formBasicEmail">
-                  <Form.Label>Email address</Form.Label>
-                  <Form.Control
-                    type="email"
-                    placeholder="Enter email"
-                    onChange={(e) => {
-                      setEmail(e.target.value);
-                    }}
-                  />
-                </Form.Group>
+					<section className="auth-form-panel">
+						<div className="auth-form-header">
+							<h3>Sign In</h3>
+							<p>Enter your account credentials to continue.</p>
+						</div>
 
-                <Form.Group className="mb-3" controlId="formBasicPassword">
-                  <Form.Label>Password</Form.Label>
-                  <Form.Control
-                    type="password"
-                    placeholder="Enter Password"
-                    onChange={(e) => {
-                      setPass(e.target.value);
-                    }}
-                  />
-                </Form.Group>
+						<Form onSubmit={handleSubmit}>
+							<Form.Group className="mb-3" controlId="loginEmail">
+								<Form.Label>Email address</Form.Label>
+								<Form.Control
+									type="email"
+									placeholder="name@example.com"
+									value={email}
+									onChange={(e) => setEmail(e.target.value)}
+									required
+								/>
+							</Form.Group>
 
-                <Form.Group className="text-center mt-5 mb-3">
-                  <Button
-                    variant="primary"
-                    type="submit"
-                    className="mb-3 text-center"
-                    disabled={isLoading}
-                  >
-                    Login
-                  </Button>
-                </Form.Group>
+							<Form.Group className="mb-3" controlId="loginPassword">
+								<Form.Label>Password</Form.Label>
+								<Form.Control
+									type="password"
+									placeholder="Enter your password"
+									value={pass}
+									onChange={(e) => setPass(e.target.value)}
+									required
+								/>
+							</Form.Group>
 
-                <Form.Group className="mb-3">
-                  <Form.Text className="text-muted">
-                    Don't have an account? 
-                    <br></br>
-                    <Link
-                      to={"/register"}
-                      style={{
-                        textDecoration: "none",
-                        color: "blue",
-                        fontSize: 14,
-                      }}
-                    >
-                      Register Here
-                    </Link>
-                  </Form.Text>
-                </Form.Group>
-              </Form>
-            </Col>
-          </Row>
-        </Container>
-      </div>
-    </>
-  );
+							{error && <div className="auth-error">{error}</div>}
+
+							<button type="submit" className="auth-submit-btn mt-2" disabled={isLoading}>
+								{isLoading ? "Signing in..." : "Sign In"}
+								{!isLoading && <FaArrowRight />}
+							</button>
+						</Form>
+
+						<div className="auth-switch">
+							Don&apos;t have an account? <Link to="/register">Create one</Link>
+						</div>
+					</section>
+				</div>
+			</div>
+		</>
+	);
 };
 
 export default Login;
