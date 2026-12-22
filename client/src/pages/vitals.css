@@ -1,0 +1,76 @@
+.vitals-page {
+    display: flex;
+    align-items: stretch;
+    min-height: calc(100vh - 64px);
+    background: linear-gradient(180deg, #e6f4ff 0%, #f1f8ff 100%);
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.vitals-content {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 1.5rem 1.75rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.vitals-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 0.25rem;
+}
+
+.vitals-cards-grid,
+.vitals-tables-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: stretch;
+}
+
+.vitals-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    border: 1px solid #cce5ff;
+    border-radius: 16px;
+    padding: 1.15rem 1.25rem;
+    box-shadow: 0 4px 16px rgba(13, 110, 253, 0.07);
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.vitals-card > h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 0.85rem 0;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid #e9f2ff;
+}
+
+.vitals-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+@media screen and (max-width: 960px) {
+    .vitals-cards-grid,
+    .vitals-tables-grid {
+        grid-template-columns: 1fr;
+    }
+    .vitals-content {
+        padding: 1rem 1rem 2rem;
+    }
+}

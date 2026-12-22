@@ -6,8 +6,6 @@ import {
   YAxis,
   Tooltip,
   Line,
-  Legend,
-  ResponsiveContainer,
 } from "recharts";
 import moment from "moment";
 import groupBy from "lodash/groupBy";
@@ -29,30 +27,12 @@ const Charts = (props) => {
     )
   }
 
-  if (displayData=={}) {
+  if (displayData.length === 0) {
     return (
-      <>
-          <Legend align="center">{props.chartType}</Legend>
-          <p id="floater-nodata">No data to show</p>
-          <ResponsiveContainer width="100%" height="100%">
-          <LineChart
-            width={width ? width : 1}
-            height={height ? height : 300}
-            data={[
-              { count: "Not available", dateTaken: `${new Date()}` },
-              {},
-            ]}
-            margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
-          >
-            <CartesianGrid strokeDasharray="3 3" />
-            {/* <XAxis dataKey="dateTaken" /> */}
-            <YAxis />
-            <Tooltip />
-            {/* <Legend /> */}
-            {/* <Line type="monotone" dataKey="count" stroke="#8884d8" /> */}
-          </LineChart>
-          </ResponsiveContainer>
-      </>
+      <div className="d-flex flex-column align-items-center justify-content-center text-center w-100 h-100">
+        <legend align="center">{props.chartType} chart</legend>
+        <p className="text-muted small mb-0">No {props.chartType} readings recorded yet.</p>
+      </div>
     );
   }
 
@@ -91,7 +71,10 @@ const Charts = (props) => {
             <Line
               type="monotone"
               dataKey="count"
-              stroke="#8884d8"
+              stroke="#0d6efd"
+              strokeWidth={2}
+              dot={{ r: 4 }}
+              activeDot={{ r: 6 }}
               data={displayData}
             />
           </LineChart>

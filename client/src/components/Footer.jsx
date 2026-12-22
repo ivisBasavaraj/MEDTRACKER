@@ -11,7 +11,15 @@ const scrollToTop = () => {
   });
 }
 
-const Footer = ()=>{
+const Footer = ({ onAboutClick }) => {
+    const handleAboutClick = (e) => {
+        if (onAboutClick) {
+            e.preventDefault();
+            onAboutClick();
+            return;
+        }
+        scrollToTop();
+    };
     
     return(
         <>
@@ -26,7 +34,7 @@ const Footer = ()=>{
 
             <div id='footer-left'>
             
-                <Link to='/about' className='footer-links' onClick={scrollToTop}>About</Link>
+                <Link to='/about' className='footer-links' onClick={handleAboutClick}>About</Link>
                 
                 <Link to='/contact' className='footer-links' onClick={scrollToTop}>Contact Us</Link>
               

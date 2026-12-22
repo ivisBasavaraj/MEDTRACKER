@@ -46,21 +46,77 @@ body {
 
 .login-img,
 .register-img {
-  height: 85vh;
-  width: 40vw;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
 }
 
 .login-img img {
   height: 100%;
   width: 100%;
+  object-fit: contain;
   mix-blend-mode: multiply;
 }
 
-.register-img img {
-  height: 100%;
+.auth-visual-panel {
   width: 100%;
-  mix-blend-mode:multiply;
+  border-radius: 0.75rem;
+  padding: 2.5rem 2.25rem;
+  background: linear-gradient(155deg, #0f172a 0%, #1d4ed8 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.1rem;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
 
+.auth-visual-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.65rem;
+  color: #7dd3fc;
+}
+
+.auth-visual-panel h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.auth-visual-panel p {
+  color: #dbeafe;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.auth-visual-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.auth-visual-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.93rem;
+  color: #f8fafc;
+}
+
+.auth-visual-list svg {
+  color: #38bdf8;
+  flex-shrink: 0;
 }
 
 label {

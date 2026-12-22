@@ -6,6 +6,9 @@ import Prescription from "../components/Prescription";
 import Charts from "../components/Charts";
 import Calendar from "../components/Calendar";
 import Streaks from "../components/Streaks";
+import BloodPressureCard from "../components/BloodPressureCard";
+import FallEventsCard from "../components/FallEventsCard";
+import { getDemoBpData, getDemoFallsData, getDemoBloodSugarData, MAX_DEMO_STEPS } from "../data/demoVitals";
 import Tips from "../components/Tips";
 import { useState, useEffect } from "react";
 import AllCharts from '../components/Charts';
@@ -15,7 +18,7 @@ import { useAuthContext } from "../hooks/useAuthContext";
 import { Toast } from "react-bootstrap";
 import { AiFillPlusCircle } from "react-icons/ai";
 import LoadingCircle from "../components/SkeletonLoaders/LoadingCircle";
-import { FaUserCircle, FaPills, FaChartLine, FaCalendarAlt, FaAward } from "react-icons/fa";
+import { FaUserCircle, FaPills, FaChartLine, FaCalendarAlt, FaAward, FaHeartbeat, FaExclamationTriangle } from "react-icons/fa";
 
 const Dashboard = () => {
 	const { user } = useAuthContext();
@@ -25,6 +28,17 @@ const Dashboard = () => {
 	const [fetchedChartData, setFetchedChartData] = useState(null);
 	const [fetchedMedicinesData, setFetchedMedicinesData] = useState(null);
 	const [fetchedReportsData, setFetchedReportsData] = useState(null);
+	const [bpData, setBpData] = useState(null);
+	const [fallsData, setFallsData] = useState(null);
+	const [demoStep, setDemoStep] = useState(0);
+
+	const displayedBpData = demoStep > 0 ? getDemoBpData(demoStep) : bpData;
+	const displayedFallsData = demoStep > 0 ? getDemoFallsData(demoStep) : fallsData;
+	const displayedChartData = demoStep > 0 ? getDemoBloodSugarData(demoStep) : fetchedChartData;
+
+	const handleAboutDemoClick = () => {
+		setDemoStep((prev) => (prev >= MAX_DEMO_STEPS ? 0 : prev + 1));
+	};
 	const [showTaken, setShowTaken] = useState(false);
 	const [tabletName, setTabletName] = useState(null);
 	const [showAlreadyAddedToast, setShowAlreadyAddedToast] = useState(false);
@@ -38,7 +52,7 @@ const Dashboard = () => {
 		const axios = require("axios");
 		const configCharts = {
 			method: "post",
-			url: "https://medpal-backend.onrender.com/api/labcounts/type",
+			url: "http://localhost:4000/api/labcounts/type",
 			headers: {
 				"Content-Type": "application/json",
 				Authorization: `Bearer ${user.token}`,
@@ -48,7 +62,7 @@ const Dashboard = () => {
 
 		const configMedicines = {
 			method: "get",
-			url: "https://medpal-backend.onrender.com/api/medicines",
+			url: "http://localhost:4000/api/medicines",
 			headers: {
 				"Content-Type": "application/json",
 				Authorization: `Bearer ${user.token}`,
@@ -57,7 +71,7 @@ const Dashboard = () => {
 
 		const configReports = {
 			method: "get",
-			url: "https://medpal-backend.onrender.com/api/reportsStore",
+			url: "http://localhost:4000/api/reportsStore",
 			headers: {
 				"Content-Type": "application/json",
 				Authorization: `Bearer ${user.token}`,
@@ -66,7 +80,7 @@ const Dashboard = () => {
 
 		const configUser = {
 			method: "get",
-			url: `https://medpal-backend.onrender.com/api/user/${user.user_id}`,
+			url: `http://localhost:4000/api/user/${user.user_id}`,
 			headers: {
 				"Content-Type": "application/json",
 				Authorization: `Bearer ${user.token}`,
@@ -75,37 +89,60 @@ const Dashboard = () => {
 
 		const configAppointments = {
 			method: "get",
-			url: `https://medpal-backend.onrender.com/api/appointments/`,
+			url: `http://localhost:4000/api/appointments/`,
 			headers: {
 				"Content-Type": "application/json",
 				Authorization: `Bearer ${user.token}`,
 			},
 		};
 
-		try {
-			const [chartsRes, userRes, medicinesRes, reportsRes, appointmentsRes] = await Promise.all([
+		const configBP = {
+			method: "get",
+			url: "http://localhost:4000/api/vitals/bp",
+			headers: {
+				"Content-Type": "application/json",
+				Authorization: `Bearer ${user.token}`,
+			},
+		};
+
+		const configFalls = {
+			method: "get",
+			url: "http://localhost:4000/api/vitals/falls",
+			headers: {
+				"Content-Type": "application/json",
+				Authorization: `Bearer ${user.token}`,
+			},
+		};
+
+		const [chartsRes, userRes, medicinesRes, reportsRes, appointmentsRes, bpRes, fallsRes] =
+			await Promise.allSettled([
 				axios.request(configCharts),
 				axios.request(configUser),
 				axios.request(configMedicines),
 				axios.request(configReports),
 				axios.request(configAppointments),
+				axios.request(configBP),
+				axios.request(configFalls),
 			]);
 
-			setFetchedChartData(chartsRes.data);
-			setUserDetails(userRes.data);
-			setFetchedMedicinesData(medicinesRes.data);
-			setFetchedReportsData(reportsRes.data);
-			setAppointments(appointmentsRes.data);
-		} catch (error) {
-			console.error("Error fetching data:", error);
+		if (chartsRes.status === "fulfilled") {
+			setFetchedChartData(chartsRes.value.data);
+		} else {
+			setFetchedChartData({ data: [] });
 		}
+		if (userRes.status === "fulfilled") setUserDetails(userRes.value.data);
+		if (medicinesRes.status === "fulfilled") setFetchedMedicinesData(medicinesRes.value.data);
+		if (reportsRes.status === "fulfilled") setFetchedReportsData(reportsRes.value.data);
+		if (appointmentsRes.status === "fulfilled") setAppointments(appointmentsRes.value.data);
+		if (bpRes.status === "fulfilled") setBpData(bpRes.value.data);
+		if (fallsRes.status === "fulfilled") setFallsData(fallsRes.value.data);
 	};
 
 	const handleAddLogs = async (medName) => {
 		const axios = require("axios");
 		const content = `Medicine ${medName} taken at ${new Date()}`;
 		await axios.post(
-			"https://medpal-backend.onrender.com/api/logs",
+			"http://localhost:4000/api/logs",
 			{ content },
 			{ headers: { "Content-Type": "application/json", Authorization: `Bearer ${user.token}` } }
 		);
@@ -160,6 +197,7 @@ const Dashboard = () => {
 					<Toast.Body className="text-white">Streak has already been incremented for today</Toast.Body>
 				</Toast>
 
+				<div className="dashboard-main">
 				<div id="user-details">
 					{!userDetails ? (
 						<div className="d-flex justify-content-center align-items-center" style={{ minWidth: "100%" }}>
@@ -176,9 +214,9 @@ const Dashboard = () => {
 							</div>
 							<div className="profile-details">
 								<p><strong>Age:</strong> {userDetails?.age}</p>
-								<p><strong>Gender:</strong> {userDetails?.gender[0]?.toUpperCase() + userDetails?.gender.slice(1)}</p>
-								<p><strong>Height:</strong> {userDetails?.height} cm</p>
-								<p><strong>Weight:</strong> {userDetails?.weight} kg</p>
+								<p><strong>Gender:</strong> {userDetails?.gender ? userDetails.gender[0].toUpperCase() + userDetails.gender.slice(1) : "—"}</p>
+								<p><strong>Height:</strong> {userDetails?.height ? `${userDetails.height} cm` : "—"}</p>
+								<p><strong>Weight:</strong> {userDetails?.weight ? `${userDetails.weight} kg` : "—"}</p>
 							</div>
 							<div className="badge-container">
 								<FaAward className="badge-icon" />
@@ -191,36 +229,63 @@ const Dashboard = () => {
 				<div id="dash-components" className="dashboard-grid-container">
 					<div className="dashboard-card">
 						<h3><FaPills /> Medication List</h3>
-						<TabList fetchedMedicineData={fetchedMedicinesData} handleFetch={handleFetch} showTaken={showTaken} setShowTaken={setShowTaken} setTabletName={setTabletName} handleAddLogs={handleAddLogs} />
+						<div className="dashboard-card-body">
+							<TabList fetchedMedicineData={fetchedMedicinesData} handleFetch={handleFetch} showTaken={showTaken} setShowTaken={setShowTaken} setTabletName={setTabletName} handleAddLogs={handleAddLogs} />
+						</div>
 					</div>
 
 					<div className="dashboard-card">
 						<h3><FaPills /> Medication Stock</h3>
-						<TabStock fetchedMedicineData={fetchedMedicinesData} handleFetch={handleFetch} showTaken={showTaken} setShowTaken={setShowTaken} setTabletName={setTabletName} handleAddLogs={handleAddLogs} />
+						<div className="dashboard-card-body">
+							<TabStock fetchedMedicineData={fetchedMedicinesData} handleFetch={handleFetch} showTaken={showTaken} setShowTaken={setShowTaken} setTabletName={setTabletName} handleAddLogs={handleAddLogs} />
+						</div>
 					</div>
 
 					<div className="dashboard-card">
 						<h3>Prescriptions</h3>
-						<Prescription fetchedReportsData={fetchedReportsData} />
+						<div className="dashboard-card-body">
+							<Prescription fetchedReportsData={fetchedReportsData} />
+						</div>
 					</div>
 
 					<div className="dashboard-card">
 						<h3><FaChartLine /> Charts</h3>
-						{!fetchedChartData ? <LoadingCircle /> : <AllCharts chartData={fetchedChartData} chartType={readingType} width={450} height={230} />}
+						<div className="dashboard-card-body align-items-center justify-content-center">
+							{!displayedChartData ? <LoadingCircle /> : <AllCharts chartData={displayedChartData} chartType={readingType} width={300} height={190} />}
+						</div>
 					</div>
 
 					<div className="dashboard-card">
 						<h3><FaCalendarAlt /> Appointments</h3>
-						{!appointments ? <LoadingCircle /> : <Calendar appointments={appointments} />}
+						<div className="dashboard-card-body">
+							{!appointments ? <LoadingCircle /> : <Calendar appointments={appointments} />}
+						</div>
 					</div>
 
 					<div className="dashboard-card">
 						<h3>Streaks</h3>
-						<Streaks setShowAlreadyAddedToast={setShowAlreadyAddedToast} setShowStreakAddedToast={setShowStreakAddedToast} />
+						<div className="dashboard-card-body">
+							<Streaks setShowAlreadyAddedToast={setShowAlreadyAddedToast} setShowStreakAddedToast={setShowStreakAddedToast} />
+						</div>
+					</div>
+
+					<div className="dashboard-card dashboard-card-wide dashboard-card-danger">
+						<h3><FaHeartbeat /> Blood Pressure</h3>
+						<div className="dashboard-card-body">
+							{!displayedBpData ? <LoadingCircle /> : <BloodPressureCard bpData={displayedBpData} onRefresh={handleFetch} />}
+						</div>
+					</div>
+
+					<div className="dashboard-card dashboard-card-wide dashboard-card-danger">
+						<h3><FaExclamationTriangle /> Physical Falls</h3>
+						<div className="dashboard-card-body">
+							{!displayedFallsData ? <LoadingCircle /> : <FallEventsCard fallsData={displayedFallsData} onRefresh={handleFetch} />}
+						</div>
 					</div>
 				</div>
+				</div>
 			</div>
-			<Footer />
+			<Footer onAboutClick={handleAboutDemoClick} />
 		</>
 	);
 };
