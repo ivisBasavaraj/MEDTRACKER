@@ -1,125 +1,441 @@
-.dropdown-menu {
-    color: red;
-}
-
-.sidebar {
+.search-main-col {
+    flex: 1 1 auto;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
+    background-color: #f3f7fc;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
-.btn-primary{
-    background-color: #00B3FF;
+.search-content {
+    flex: 1 1 auto;
+    padding: 1.5rem 1.75rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
 }
 
-.sidebar >h4{
+.search-header h2 {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: #0b1f3a;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.search-header p {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin: 0.25rem 0 0;
+}
+
+.search-filter-card {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+    flex-wrap: wrap;
+    background-color: #ffffff;
+    border: 1px solid #e2ebf5;
+    border-radius: 18px;
+    padding: 1.25rem 1.4rem;
+    box-shadow: 0 8px 24px rgba(8, 28, 58, 0.06);
+    overflow: hidden;
+}
+
+.search-filter-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #1877f2 0%, #38bdf8 100%);
+}
+
+.search-field {
+    flex: 1 1 210px;
+    min-width: 170px;
+}
+
+.search-label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #0b1f3a;
+    margin-bottom: 0.35rem;
+}
+
+.search-input {
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background-color: #f8fbff;
+    padding: 0.6rem 0.85rem;
+    font-size: 0.92rem;
+    color: #0f172a;
+}
+
+.search-input:focus {
+    background-color: #ffffff;
+    border-color: #1877f2;
+    box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.14);
+}
+
+.search-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border: none;
+    border-radius: 999px;
+    padding: 0.62rem 1.65rem;
+    background: linear-gradient(135deg, #1877f2 0%, #0b5ed7 100%);
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 600;
+    box-shadow: 0 6px 16px rgba(24, 119, 242, 0.25);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+    white-space: nowrap;
+}
+
+.search-submit-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(24, 119, 242, 0.34);
+    color: #ffffff;
+}
+
+.search-submit-btn:disabled {
+    opacity: 0.72;
+    cursor: not-allowed;
+}
+
+.search-status-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.85rem 1.1rem;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    color: #1e3a8a;
+    font-size: 0.9rem;
+}
+
+.search-error-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 1rem 1.2rem;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 14px;
+    color: #991b1b;
+}
+
+.search-retry-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 999px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.search-results-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.92rem;
+    color: #0b1f3a;
+    margin-bottom: 0.85rem;
+}
+
+.search-empty-card {
     text-align: center;
-    padding: 10px;
-    margin:1rem auto 0 auto;
-    border-radius:10rem;
-    background-color: #171D3D;
-    padding:1rem;
-    color:white;
+    background: #ffffff;
+    border: 1px solid #e2ebf5;
+    border-radius: 18px;
+    padding: 3.25rem 1.5rem;
+    box-shadow: 0 8px 24px rgba(8, 28, 58, 0.05);
+    color: #0b1f3a;
+}
+
+.search-empty-icon {
+    font-size: 2.5rem;
+    color: #93c5fd;
+    margin-bottom: 0.75rem;
+}
+
+.search-results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+}
+
+.doctor-result-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    background: #ffffff;
+    border: 1px solid #e2ebf5;
+    border-radius: 18px;
+    padding: 1.25rem;
+    box-shadow: 0 8px 24px rgba(8, 28, 58, 0.06);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.doctor-result-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #1877f2 0%, #38bdf8 100%);
+}
+
+.doctor-result-card:hover {
+    transform: translateY(-3px);
+    border-color: #c5dcf5;
+    box-shadow: 0 14px 32px rgba(8, 28, 58, 0.11);
+}
+
+.doctor-card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+}
+
+.doctor-avatar-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #e8f1ff;
+    color: #1877f2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.doctor-card-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #0b1f3a;
+    margin: 0;
+    line-height: 1.28;
+}
+
+.doctor-badge {
+    font-size: 0.7rem;
     font-weight: 600;
 }
 
-.sidebar Form {
+.doctor-card-meta {
     display: flex;
-    box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.273);
-    background-color:white;
-    padding:0.5rem;
-    border-radius: 1rem;
-    min-width: 35rem;
-    gap:2rem;
-    margin:1rem auto 2rem auto;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.86rem;
+    color: #334155;
+}
+
+.doctor-card-meta > div {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.doctor-card-meta svg {
+    color: #1877f2;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.hospital-rating-row svg {
+    color: #f59e0b !important;
+}
+
+.hospital-card-actions {
+    display: flex;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+}
+
+.doctor-map-btn,
+.hospital-appt-btn {
+    flex: 1 1 130px;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 0.38rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.16s ease;
 }
 
-#doctor-image{
-    border-radius: 50%;
+.doctor-map-btn {
+    background: #eff6ff;
+    color: #1877f2;
+    border: 1px solid #bfdbfe;
 }
 
-.card-body{
-    font-size: 0.8rem;
+.doctor-map-btn:hover {
+    background: #dbeafe;
+    color: #0b5ed7;
 }
 
-.card-title{
-    font-size: 1rem;
+.hospital-appt-btn {
+    border: none;
+    background: linear-gradient(135deg, #1877f2 0%, #0b5ed7 100%);
+    color: #ffffff;
 }
 
-.search-container p{
-    color:rgba(0, 0, 0, 0.633);
-    margin:0 auto;
+.hospital-appt-btn:hover {
+    background: linear-gradient(135deg, #1565d8 0%, #084ab0 100%);
+    color: #ffffff;
 }
 
-.distance-slider {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+/* Skeleton loader cards */
+.hospital-skeleton-card {
+    background: #ffffff;
+    border: 1px solid #e2ebf5;
+    border-radius: 18px;
+    padding: 1.25rem;
+    box-shadow: 0 8px 24px rgba(8, 28, 58, 0.05);
 }
 
-input[type="range"] {
-    -webkit-appearance: none;
-    border-radius: 0;
-    padding: 0;
-    margin: 0;
+.skeleton-box {
+    border-radius: 8px;
+    background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+    background-size: 200% 100%;
+    animation: hospitalShimmer 1.3s ease-in-out infinite;
+}
+
+.skeleton-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.skeleton-title {
+    height: 16px;
+    width: 75%;
+}
+
+.skeleton-badge {
+    height: 14px;
+    width: 45%;
+    border-radius: 999px;
+}
+
+.skeleton-line {
+    height: 12px;
     width: 100%;
-    height: 25px;
-    background: #d3d3d3;
-    outline: none;
-    opacity: 0.7;
-    border-radius: 10px;
-    transition: background-color 0.3s;
 }
 
-
-input[type="range"]:focus {
-    box-shadow: none;
-    box-shadow: 0px 0px 3px black;
-    background-color: rgb(255, 255, 255);
-    transition: background-color 0.3s;
+.skeleton-line.short {
+    width: 65%;
 }
 
-
-input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 25px;
-    height: 25px;
-    background: #00B3FF;
-    cursor: pointer;
-    border-radius: 10px;
+.skeleton-btn {
+    height: 34px;
+    border-radius: 999px;
 }
 
-
-input[type="range"]::-moz-range-thumb {
-    width: 25px;
-    height: 25px;
-    background: #04AA6D;
-    cursor: pointer;
+@keyframes hospitalShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
 }
 
-.card {
-    box-shadow: 2px 2px 5px rgba(23, 29, 61, 0.452);
-    color: black;
-    margin: 5px;
-    box-shadow: 2px -2px 20px white;
+/* Demo Appointment Confirmation Modal */
+.hospital-demo-modal-content {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(7, 25, 51, 0.24);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
-
-.search-container {
-    gap:1rem;
+.hospital-demo-modal-header {
+    background: #f3f7fc;
+    border-bottom: 1px solid #e2ebf5;
+    padding: 1.15rem 1.4rem;
+    color: #0b1f3a;
 }
 
-@media screen and (max-width:560px) {
-    .sidebar Form{
-        min-width: 0;
-        margin:20px;
-        flex-direction: column;
+.hospital-demo-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1rem 1.1rem;
+    background: #f8fbff;
+    border: 1px solid #e2ebf5;
+    border-radius: 14px;
+}
+
+.hospital-demo-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.92rem;
+    color: #0b1f3a;
+}
+
+.hospital-demo-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.hospital-demo-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding: 0.75rem 0.95rem;
+    border-radius: 12px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e3a8a;
+    font-size: 0.83rem;
+    line-height: 1.45;
+}
+
+.hospital-demo-modal-footer {
+    background: #f3f7fc;
+    border-top: 1px solid #e2ebf5;
+    padding: 0.9rem 1.4rem;
+}
+
+@media screen and (max-width: 1120px) {
+    .search-results-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .card{
-        width: auto;
-        margin:20px;
+}
+
+@media screen and (max-width: 680px) {
+    .search-content {
+        padding: 1rem 1rem 2rem;
+    }
+    .search-filter-card {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .search-results-grid {
+        grid-template-columns: 1fr;
     }
 }
