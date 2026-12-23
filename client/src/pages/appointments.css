@@ -1,136 +1,140 @@
-#appointments-container{
+#appointments-container {
     display: flex;
     flex-direction: row;
-    justify-content:center;
-    position: relative; 
-    margin-bottom: 15rem;
-
-    /* margin: 0px; */
-    
+    justify-content: center;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 0 1.5rem 3rem;
+    position: relative;
+    margin-bottom: 4rem;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
+
 #calendar-component {
     width: 100%;
-  }
+}
 
-  #calendar-container{
+#calendar-container {
     display: flex;
-    
-  }
-
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 1120px;
+    justify-content: center;
+    align-items: flex-start;
+}
 
 .react-calendar {
-    position: -webkit-sticky;
-  position: sticky;
-  top: 10%;
-  width: 20rem;
-  
-  }
-  
-  .react-calendar__viewContainer {
-  }
-  
-  
-  .react-calendar, .react-calendar__navigation, .react-calendar__navigation__label__labelText, .react-calendar__navigation__label__labelText--from, .react-calendar__month-view__days button{
-    /* background-color: rgb(51, 68, 80)!important; */
-    /* color: white!important; */
-    font-size: 1rem!important;
-    /* width: 30rem !important; */
-    /* height: 3rem !important; */
+    position: sticky;
+    top: 1.5rem;
+    width: 22rem;
+    max-width: 100%;
+    background: #ffffff !important;
+    border: 1px solid #e2ebf5 !important;
+    border-radius: 18px !important;
+    padding: 0.9rem;
+    box-shadow: 0 8px 24px rgba(8, 28, 58, 0.06);
 }
 
-.react-calendar__tile--active{
-  color: white!important;
-} 
-
-
-.react-calendar__month-view__days button{
-    font-size: 0.8rem!important;
+.react-calendar,
+.react-calendar__navigation,
+.react-calendar__navigation__label__labelText,
+.react-calendar__navigation__label__labelText--from,
+.react-calendar__month-view__days button {
+    font-size: 0.95rem !important;
 }
 
-#appointments-list{
-  border-radius: 5%;
-  max-width:30rem;
-  background-color: rgb(86, 0, 0);
-  color:white;
-  padding:10px;
-  display: flex;
-  flex-direction: column;
-  margin-left: 5rem;
-
+.react-calendar__tile--active {
+    background-color: #1877f2 !important;
+    color: #ffffff !important;
+    border-radius: 8px;
 }
 
-
-.list-group-item{
-  border:none;
-  border: 2px solid white;
-  /* height: 15rem; */
-  background-color: rgba(240, 248, 255, 0);
-  color:white;
-  padding:20px;
+.react-calendar__month-view__days button {
+    font-size: 0.85rem !important;
+    border-radius: 8px;
 }
 
-#no-appointments{
-   text-align: center;
-   color:rgb(255, 255, 255);
-}
-#appointments-list-box{
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  /* max-height: 20rem; */
-  background-color: rgba(255, 0, 0, 0.199);
-  margin-top: 1rem;
-  margin-bottom: auto;
-}   
-
-@keyframes indicator {
-  0%{
-    scale:100%
-  }
-  100%{
-    scale:110%
-  }
-  
-}
-
-#appointment-indicator{
-  font-size: 20px;
-  animation: indicator 0.5s ease-in-out alternate infinite;
-}
-
-@media screen and (max-width:1000px) {
-  
-
-  #appointments-container{
+#appointments-list {
+    position: relative;
+    flex: 1 1 360px;
+    max-width: 34rem;
+    background: #ffffff;
+    border: 1px solid #e2ebf5;
+    border-radius: 18px;
+    color: #0b1f3a;
+    padding: 1.25rem;
+    display: flex;
     flex-direction: column;
-  }
-  #calendar-container{
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(8, 28, 58, 0.06);
+}
+
+#appointments-list::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #1877f2 0%, #38bdf8 100%);
+}
+
+#appointments-list .list-group-item {
+    border: 1px solid #e8f0fa;
+    border-radius: 12px;
+    margin-bottom: 0.65rem;
+    background-color: #f8fbff;
+    color: #0b1f3a;
+    padding: 0.95rem 1.1rem;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+#appointments-list .list-group-item:hover {
+    border-color: #bdd7f8;
+    box-shadow: 0 4px 12px rgba(24, 119, 242, 0.08);
+}
+
+#no-appointments {
+    text-align: center;
+    color: #64748b;
+    padding: 1.25rem 0;
+}
+
+#appointments-list-box {
+    display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
-    
-  }
-  #appointments-list{
-    margin:0;
-    margin-top: 22rem;
-  }
-  .react-calendar{
-    position:inherit;
-  }
-
+    background-color: transparent;
+    margin-top: 0.75rem;
+    margin-bottom: auto;
 }
 
+@keyframes indicator {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); }
+}
 
+#appointment-indicator {
+    font-size: 18px;
+    color: #1877f2;
+    animation: indicator 0.7s ease-in-out alternate infinite;
+}
 
-@media screen and (max-width:650px) {
-
-  .react-calendar, .react-calendar__navigation, .react-calendar__navigation__label__labelText, .react-calendar__navigation__label__labelText--from, .react-calendar__month-view__days button, .react-calendar__navigation{
-    width: 20rem !important;
-    height:3rem!important;
-  }
-
-  #appointments-list{
-    width: 22rem;
-  }
-  
+@media screen and (max-width: 1000px) {
+    #appointments-container,
+    #calendar-container {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 0 1rem 2rem;
+    }
+    #appointments-list {
+        width: 100%;
+        max-width: 100%;
+        margin: 1rem 0 0;
+    }
+    .react-calendar {
+        position: static;
+        width: 100%;
+    }
 }

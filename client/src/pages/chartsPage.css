@@ -1,88 +1,128 @@
-#charts-form {
-    padding: 20px;
-    transition: all 0.3s;
-}
-
-#charts-container{
+#charts-container {
     display: flex;
     width: 100%;
     flex-direction: column;
-    /* justify-content: space-evenly; */
     min-height: 100vh;
-    /* margin-top: 2rem; */
+    padding: 0 1.5rem 2.5rem;
+    background-color: #f3f7fc;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+#charts-form {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #e2ebf5;
+    border-radius: 18px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 24px rgba(8, 28, 58, 0.06);
+    overflow: hidden;
+    transition: box-shadow 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
+}
+
+#charts-form::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #1877f2 0%, #38bdf8 100%);
 }
 
 #charts-form:hover {
-    box-shadow: 0px 0px 10px rgba(146, 189, 248, 0.433);
-    border-radius: 20px;
-    scale: 105%;
-    transition: all 0.3s;
+    transform: translateY(-2px);
+    border-color: #c5dcf5;
+    box-shadow: 0 14px 30px rgba(8, 28, 58, 0.1);
 }
 
-#dropdown-split-basic{
+#dropdown-split-basic {
     border-radius: 10px;
 }
-
-
 
 #add-value {
-    font-size: 30px;
-    color: white;
-    transition: all 0.3s;
-    padding: .5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(135deg, #1877f2 0%, #0b5ed7 100%);
+    border: none;
+    padding: 0.55rem 1.25rem;
     margin-left: auto;
-    border-radius: 10px;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(24, 119, 242, 0.24);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 #add-value:hover {
-    transition: all 0.3s;
-    scale: 105%;
-    color: #00BCE4;
-
-}
-
-#add-value:active {
-    transition: all 0.3s;
-    scale: 100%;
-    color: #00ECD2;
-    box-shadow: 2px 2px 5px rgb(77, 81, 84) inset;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(24, 119, 242, 0.34);
+    color: #ffffff;
 }
 
 #chart-dropdown {
-    transition: all 0.3s;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 #chart-dropdown:hover {
-    box-shadow: 2px 2px 5px #00BCE4;
-    transition: all 0.3s;
+    box-shadow: 0 4px 12px rgba(24, 119, 242, 0.18);
 }
 
 .charts-heading {
     text-align: center;
-    color: white;
-    text-shadow: 2px 2px 2px rgba(0, 112, 177, 0.499);
-    background-color: rgb(23,29,61);
-    margin:2rem auto 20px auto;
-    padding:5px;
-    border-radius: 40px;
-    min-width: 10rem;
-    max-width: 25rem;
+    color: #ffffff;
+    background: linear-gradient(120deg, #071933 0%, #0b5ed7 100%);
+    margin: 1.5rem auto 1.25rem;
+    padding: 0.65rem 1.75rem;
+    border-radius: 14px;
+    min-width: 12rem;
+    max-width: 24rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    box-shadow: 0 8px 22px rgba(7, 25, 51, 0.16);
 }
 
-#charts-legend{
-    font-size: 2rem;
+.charts-panel-card {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #e2ebf5;
+    border-radius: 18px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 24px rgba(8, 28, 58, 0.06);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 320px;
+    min-height: 300px;
 }
 
-@media screen and (max-width:850px) {
-    #charts-container{
-        flex-direction: column;
-        justify-content: center;
+.charts-panel-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #1877f2 0%, #38bdf8 100%);
+}
+
+#charts-legend {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #0b1f3a;
+}
+
+@media screen and (max-width: 850px) {
+    #charts-container {
+        padding: 0 1rem 2rem;
         align-items: center;
     }
-    #charts-form{
-        max-width: 30rem;
+    #charts-form {
+        max-width: 100%;
+        width: 100%;
     }
-    .chart-container-bottom{
+    .chart-container-bottom {
         flex-direction: column;
         width: 100%;
         justify-content: center;

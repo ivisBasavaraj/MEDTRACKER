@@ -1,17 +1,34 @@
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Button, Modal } from "react-bootstrap";
 import "./sidenav.css";
-import { AiOutlineHome, AiOutlineAreaChart} from "react-icons/ai";
+import { AiOutlineAreaChart } from "react-icons/ai";
 import { CgLogOut } from "react-icons/cg";
 import { useLogout } from "../hooks/useLogout";
-import { BsInfoCircle } from "react-icons/bs";
+import { BsBellFill } from "react-icons/bs";
 import { GiMedicines } from "react-icons/gi";
-import { FaRegHospital, FaHeartbeat } from "react-icons/fa";
+import { FaRegHospital, FaHeartbeat, FaRobot, FaUserCircle } from "react-icons/fa";
 import { TbReport } from "react-icons/tb";
-import { MdPersonSearch } from "react-icons/md";
-import { Tooltip, OverlayTrigger } from "react-bootstrap";
+import { MdPersonSearch, MdDashboard } from "react-icons/md";
+
+const navItems = [
+  { to: "/dashboard", label: "Dashboard", icon: <MdDashboard /> },
+  { to: "/vitals", label: "Health Monitoring", icon: <FaHeartbeat /> },
+  { to: "/reports", label: "Medical Reports", icon: <TbReport /> },
+  { to: "/ai-analysis", label: "AI Report Analysis", icon: <FaRobot /> },
+  { to: "/search", label: "Find Nearby Doctors", icon: <MdPersonSearch /> },
+  { to: "/appointments", label: "Appointments", icon: <FaRegHospital /> },
+  { to: "/profile", label: "Patient Profile", icon: <FaUserCircle /> },
+  { to: "/charts", label: "Health Analytics", icon: <AiOutlineAreaChart /> },
+  { to: "/alerts", label: "Emergency Alerts", icon: <BsBellFill /> },
+  { to: "/medicines", label: "Medicines", icon: <GiMedicines /> },
+];
 
 const Sidenav = () => {
   const { logout } = useLogout();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
 
   const scrollToTop = () => {
     window.scrollTo({
@@ -20,95 +37,81 @@ const Sidenav = () => {
     });
   };
 
-  const handleLogout = () => {
+  const handleConfirmLogout = () => {
+    setShowLogoutModal(false);
     logout();
+    navigate("/");
   };
 
   return (
     <>
-      <div className="sidenav">
-        <OverlayTrigger
-          placement="right"
-          overlay={<Tooltip>Manage Medicines</Tooltip>}
-        >
-          <Link to="/medicines" onClick={scrollToTop}>
-            <GiMedicines />
-          </Link>
-        </OverlayTrigger>
-
-        <OverlayTrigger
-          placement="right"
-          overlay={<Tooltip>View Charts</Tooltip>}
-        >
-          <Link to="/charts" onClick={scrollToTop}>
-            <AiOutlineAreaChart />
-          </Link>
-        </OverlayTrigger>
-
-        <OverlayTrigger
-          placement="right"
-          overlay={<Tooltip>View Appointments</Tooltip>}
-        >
-          <Link to="/appointments" onClick={scrollToTop}>
-            <FaRegHospital />
-          </Link>
-        </OverlayTrigger>
-
-        <OverlayTrigger
-          placement="right"
-          overlay={<Tooltip>View Reports</Tooltip>}
-        >
-          <Link to="/reports" onClick={scrollToTop}>
-            <TbReport />
-          </Link>
-        </OverlayTrigger>
-
-        <OverlayTrigger
-          placement="right"
-          overlay={<Tooltip>BP &amp; Falls</Tooltip>}
-        >
-          <Link to="/vitals" onClick={scrollToTop}>
+      <aside className="sidenav">
+        <Link to="/dashboard" className="sidenav-brand" onClick={scrollToTop}>
+          <span className="sidenav-logo">
             <FaHeartbeat />
-          </Link>
-        </OverlayTrigger>
+          </span>
+          <div className="sidenav-brand-text">
+            <span className="sidenav-brand-name">Cresta Health</span>
+            <span className="sidenav-brand-sub">Health Monitor</span>
+          </div>
+        </Link>
 
-        <OverlayTrigger
-          placement="right"
-          overlay={<Tooltip>Search Doctors Nearby</Tooltip>}
-        >
-          <Link to="/search">
-            <MdPersonSearch />
-          </Link>
-        </OverlayTrigger>
+        <nav className="sidenav-menu">
+          {navItems.map((item) => {
+            const isActive = location.pathname === item.to;
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={scrollToTop}
+                className={`sidenav-link ${isActive ? "active" : ""}`}
+                title={item.label}
+              >
+                <span className="sidenav-icon">{item.icon}</span>
+                <span className="sidenav-label">{item.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
 
-        <OverlayTrigger
-          placement="right"
-          overlay={<Tooltip>Go to Home</Tooltip>}
-        >
-          <Link to="/">
-            <AiOutlineHome />
-          </Link>
-        </OverlayTrigger>
+        <div className="sidenav-footer">
+          <button
+            type="button"
+            onClick={() => setShowLogoutModal(true)}
+            className="sidenav-link sidenav-logout"
+            title="Logout"
+          >
+            <span className="sidenav-icon">
+              <CgLogOut />
+            </span>
+            <span className="sidenav-label">Logout</span>
+          </button>
+        </div>
+      </aside>
 
-        <OverlayTrigger
-          placement="right"
-          overlay={<Tooltip>About Us</Tooltip>}
-        >
-          <Link to="/about" onClick={scrollToTop}>
-            <BsInfoCircle />
-          </Link>
-        </OverlayTrigger>
-
-        <OverlayTrigger
-          placement="right"
-          overlay={<Tooltip>Logout</Tooltip>}
-        >
-          <Link to="/" onClick={handleLogout}>
-            <CgLogOut />
-          </Link>
-        </OverlayTrigger>
-
-      </div>
+      <Modal
+        show={showLogoutModal}
+        onHide={() => setShowLogoutModal(false)}
+        centered
+      >
+        <Modal.Header closeButton>
+          <Modal.Title>Confirm Logout</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          Are you sure you want to log out of your Cresta Health account?
+        </Modal.Body>
+        <Modal.Footer>
+          <Button
+            variant="outline-secondary"
+            onClick={() => setShowLogoutModal(false)}
+          >
+            Cancel
+          </Button>
+          <Button variant="danger" onClick={handleConfirmLogout}>
+            Logout
+          </Button>
+        </Modal.Footer>
+      </Modal>
     </>
   );
 };

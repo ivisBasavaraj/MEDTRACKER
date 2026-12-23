@@ -1,99 +1,238 @@
-#reports-page-container{
+#reports-page-container {
     display: flex;
     flex-direction: row;
     position: relative;
-    justify-content: space-evenly;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 1.5rem;
     width: 100%;
+    padding: 0 1.5rem 2.5rem;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
-#reports-button{
-    all: unset;
-    /* border:2px solid black; */
-    box-shadow: 2px 2px 5px rgb(23,29,61);
-    width: 300px;
-    padding:10px;
-    transition:all 0.3s;
+#reports-container {
+    position: relative;
+    flex: 1 1 380px;
+    max-width: 500px;
+    background: #ffffff;
+    border: 1px solid #e2ebf5;
+    border-radius: 18px;
+    padding: 1.4rem;
+    box-shadow: 0 8px 24px rgba(8, 28, 58, 0.06);
+    overflow: hidden;
+    color: #0b1f3a;
 }
-#reports-button:hover{
-    scale:105%;
-    transition:all 0.3s;
+
+#reports-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #1877f2 0%, #38bdf8 100%);
 }
 
-
-
-#viewer-container{
-    width: 30rem;
-    height: fit-content;
-    max-height: 40rem;
+.reports-upload-form {
+    background: #f8fbff;
+    border: 1px dashed #bfdbfe;
+    border-radius: 14px;
     padding: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.reports-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #0b1f3a;
+    margin-bottom: 0.5rem;
+}
+
+.reports-upload-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 0.42rem 1.25rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #1877f2 0%, #0b5ed7 100%);
+}
+
+.reports-upload-btn:disabled {
+    background: #94a3b8;
+    opacity: 0.7;
+}
+
+.reports-section-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0b1f3a;
+    margin: 0 0 0.75rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #eff4fa;
+}
+
+.reports-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.report-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.55rem 0.7rem;
+    border-radius: 12px;
+    border: 1px solid #e2ebf5;
+    background: #f8fbff;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.report-row:hover {
+    transform: translateY(-1px);
+    border-color: #93c5fd;
+    background: #eff6ff;
+    box-shadow: 0 6px 14px rgba(24, 119, 242, 0.1);
+}
+
+.report-row.active {
+    border-color: #1877f2;
+    background: #e8f1ff;
+}
+
+#reports-button {
+    all: unset;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex: 1 1 auto;
+    min-width: 0;
+    cursor: pointer;
+    color: #0b1f3a;
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.report-row-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #1877f2;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+}
+
+.report-row-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.report-delete-btn {
+    border-radius: 8px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.35rem 0.5rem;
+}
+
+#viewer-container {
+    flex: 1 1 440px;
+    max-width: 620px;
+    width: auto;
+    height: fit-content;
+    max-height: 85vh;
+    padding: 1.25rem;
     position: sticky;
-    top:0%;
-    box-shadow: 0px 0px 5px rgb(62, 109, 173);
-    border-radius: 20px;
-    color:rgb(62, 109, 173);
+    top: 1.5rem;
+    background: #071933;
+    border: 1px solid #163a6b;
+    border-radius: 18px;
+    color: #ffffff;
+    box-shadow: 0 12px 30px rgba(7, 25, 51, 0.22);
     overflow: hidden;
 }
 
-#viewer{
-    background-color: white;
-    min-height: 20rem;
+.viewer-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+}
+
+#viewer {
+    background-color: #ffffff;
+    min-height: 22rem;
+    border-radius: 12px;
+    overflow: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
+    margin-top: 0.85rem;
 }
 
-#viewer-image{
-    max-width: 28rem;
-    max-height: 35rem;
-    padding: 1rem;
+.viewer-empty {
+    background-color: #f8fbff;
+    color: #334155;
+    border-radius: 12px;
+    width: 100%;
+    min-height: 20rem;
+    margin-top: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 1rem;
+    font-weight: 600;
 }
 
-#viewer-embed{
-    min-width: 28rem;
-    height: 85vh;
-    border-radius:5px ;
+.viewer-empty-icon {
+    font-size: 1.65rem;
 }
 
-#download-button{
-    position:relative;
-    right:0%;
-    bottom: 89%;
+#viewer-image {
+    max-width: 100%;
+    max-height: 68vh;
+    padding: 0.75rem;
+    object-fit: contain;
 }
 
-@media screen and (max-width:810px){
+#viewer-embed {
+    width: 100%;
+    min-width: 100%;
+    height: 70vh;
+    border-radius: 8px;
+}
 
-    #reports-container{
-        width:17rem;
-    }
-    #viewer-container{
-        width:19rem;
-    }
-    #reports-page-container{
-        display: flex;
+#download-button {
+    position: static;
+    border-radius: 999px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+@media screen and (max-width: 900px) {
+    #reports-page-container {
         flex-direction: column;
-        justify-content: center;
-        align-items: center;
+        align-items: stretch;
+        padding: 0 1rem 2rem;
     }
-    #viewer-conatiner{
-        background-color: none;
-        display: flex;
-
-        max-height: fit-content;
+    #reports-container,
+    #viewer-container {
+        max-width: 100%;
+        width: 100%;
+        position: static;
     }
-    #viewer{
-        display: flex;
-        min-height: 0;
+    #viewer-embed {
+        height: 55vh;
     }
-    #viewer-image{
-        width: 15rem;
-        margin:0;
-        box-shadow: none;
-        max-height: 35rem;
-        border:2px solid white;
-        border-radius:5px ;
-    }
-    #viewer-embed{
-        max-height: 30rem;
-    }
-   
 }

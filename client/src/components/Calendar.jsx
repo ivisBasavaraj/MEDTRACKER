@@ -107,12 +107,16 @@ const Calendar = (props) => {
 
  
 
+  const todayStart = new Date();
+  todayStart.setHours(0, 0, 0, 0);
+
   return (
     <>
         <Calendar1
           id='calendar-main'
           onChange={(date) => setSelectedDate(date.toISOString())}
           tileHeight={100}
+          minDate={todayStart}
           value={new Date(selectedDate)}
           tileContent={tileContent}
           nextLabel={<GrCaretNext />}

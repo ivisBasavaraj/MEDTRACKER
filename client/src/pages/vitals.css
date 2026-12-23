@@ -1,10 +1,11 @@
 .vitals-page {
     display: flex;
     align-items: stretch;
-    min-height: calc(100vh - 64px);
-    background: linear-gradient(180deg, #e6f4ff 0%, #f1f8ff 100%);
+    min-height: 100vh;
+    background-color: #f3f7fc;
     width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
 .vitals-content {
@@ -35,27 +36,47 @@
 }
 
 .vitals-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     background-color: #ffffff;
-    border: 1px solid #cce5ff;
-    border-radius: 16px;
-    padding: 1.15rem 1.25rem;
-    box-shadow: 0 4px 16px rgba(13, 110, 253, 0.07);
+    border: 1px solid #e2ebf5;
+    border-radius: 18px;
+    padding: 1.25rem 1.35rem;
+    box-shadow: 0 8px 24px rgba(8, 28, 58, 0.06);
     min-width: 0;
+    overflow: hidden;
     box-sizing: border-box;
+    transition: box-shadow 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
+}
+
+.vitals-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #1877f2 0%, #38bdf8 100%);
+    opacity: 0.85;
+}
+
+.vitals-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(8, 28, 58, 0.1);
+    border-color: #c5dcf5;
 }
 
 .vitals-card > h3 {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     font-weight: 700;
-    color: #0f172a;
+    color: #0b1f3a;
     margin: 0 0 0.85rem 0;
     padding-bottom: 0.55rem;
-    border-bottom: 1px solid #e9f2ff;
+    border-bottom: 1px solid #eff4fa;
 }
 
 .vitals-card-body {

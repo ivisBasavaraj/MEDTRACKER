@@ -120,7 +120,7 @@ const Vitals = () => {
 
 	return (
 		<>
-			<Navbar buttons="true" LogButton="false" />
+			<Navbar buttons="true" LogButton="false" hideBrand />
 			<div className="vitals-page">
 				<Sidenav />
 				<main className="vitals-content">
