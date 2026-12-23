@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
-import { Badge, Button, Col, Form, Row } from "react-bootstrap";
+import { Button, Col, Form, Row } from "react-bootstrap";
 import {
 	FaUserCircle,
 	FaSave,
@@ -25,16 +25,16 @@ const initialPersonal = {
 };
 
 const initialEmergency = {
-	contactName: "Priya Sharma (Demo)",
-	relationship: "Daughter",
-	phone: "+91 98765 00000",
+	contactName: "",
+	relationship: "",
+	phone: "",
 };
 
 const initialHistory = {
-	bloodGroup: "O+",
-	allergies: "None reported",
-	conditions: "Hypertension (placeholder)",
-	notes: "Regular morning BP check recommended.",
+	bloodGroup: "",
+	allergies: "",
+	conditions: "",
+	notes: "",
 };
 
 const PatientProfile = () => {
@@ -106,23 +106,23 @@ const PatientProfile = () => {
 				<Sidenav />
 				<div className="portal-main-col">
 					<main className="portal-content">
-						<div className="portal-header-row">
-							<div>
-								<h2 className="portal-page-title">
-									<FaUserCircle className="text-primary" /> Patient Profile
-								</h2>
-								<p className="portal-page-subtitle">
-									View and update personal details, emergency contacts, and medical history.
-								</p>
+							<div className="portal-header-row">
+								<div>
+									<h2 className="portal-page-title">
+										<FaUserCircle className="text-primary" /> Patient Profile
+									</h2>
+									<p className="portal-page-subtitle">
+										View and update personal details, emergency contacts, and medical history.
+									</p>
+								</div>
 							</div>
-							<Badge bg="secondary">Demo Edit Mode</Badge>
-						</div>
 
 						<div className="portal-notice-banner">
 							<FaInfoCircle className="flex-shrink-0 mt-1" />
 							<span>
-								Personal details load from your registered account. Emergency contact and
-								medical history fields use placeholder data for UI demonstration.
+								Personal details load directly from your registered account. Emergency
+								contact and medical history edits are stored for the current browser session
+								until profile persistence is added on the backend.
 							</span>
 						</div>
 

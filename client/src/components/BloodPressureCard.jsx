@@ -1,31 +1,24 @@
 import { Badge, Button } from "react-bootstrap";
 import axios from "axios";
 import { useAuthContext } from "../hooks/useAuthContext";
-import { FaHeartbeat, FaTrash, FaClock } from "react-icons/fa";
+import { FaHeartbeat, FaTrash } from "react-icons/fa";
 
 const statusVariant = (status) => {
 	switch (status) {
 		case "Normal":
 			return "success";
 		case "Elevated":
+		case "Medium":
 			return "warning";
 		case "Low":
 			return "info";
 		case "High (Stage 1)":
 		case "High (Stage 2)":
+		case "Hard":
 			return "danger";
 		default:
 			return "secondary";
 	}
-};
-
-const formatTime = (value) => {
-	if (!value) return "—";
-	return new Date(value).toLocaleTimeString([], {
-		hour: "2-digit",
-		minute: "2-digit",
-		second: "2-digit",
-	});
 };
 
 const BloodPressureCard = ({ bpData, onRefresh }) => {
@@ -58,16 +51,11 @@ const BloodPressureCard = ({ bpData, onRefresh }) => {
 					</div>
 					<div className="d-flex justify-content-center gap-2 mt-1 flex-wrap">
 						<Badge bg={statusVariant(latest.status)}>{latest.status}</Badge>
-						<Badge bg="secondary">{latest.source === "iot" ? "IoT" : "Manual"}</Badge>
 						{latest.pulse != null && (
 							<Badge bg="light" text="dark">
 								Pulse: {latest.pulse} bpm
 							</Badge>
 						)}
-					</div>
-					<div className="d-flex justify-content-center align-items-center gap-1 text-dark small fw-semibold mt-2">
-						<FaClock className="text-primary" />
-						<span>{formatTime(latest.recordedAt)}</span>
 					</div>
 				</div>
 			) : (
@@ -89,7 +77,6 @@ const BloodPressureCard = ({ bpData, onRefresh }) => {
 								{item.pulse != null ? ` · ${item.pulse} bpm` : ""}
 							</span>
 							<span className="d-flex align-items-center gap-2 text-muted">
-								<span>{formatTime(item.recordedAt)}</span>
 								{!String(item._id).startsWith("demo-") && (
 									<Button
 										variant="link"

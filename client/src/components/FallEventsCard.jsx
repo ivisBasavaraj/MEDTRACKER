@@ -1,26 +1,20 @@
 import { Badge, Button } from "react-bootstrap";
 import axios from "axios";
 import { useAuthContext } from "../hooks/useAuthContext";
-import { FaExclamationTriangle, FaTrash, FaClock } from "react-icons/fa";
+import { FaExclamationTriangle, FaTrash } from "react-icons/fa";
 
 const severityVariant = (severity) => {
 	switch (severity) {
 		case "high":
+		case "hard":
 			return "danger";
+		case "normal":
+			return "success";
 		case "low":
 			return "info";
 		default:
 			return "warning";
 	}
-};
-
-const formatTime = (value) => {
-	if (!value) return "—";
-	return new Date(value).toLocaleTimeString([], {
-		hour: "2-digit",
-		minute: "2-digit",
-		second: "2-digit",
-	});
 };
 
 const FallEventsCard = ({ fallsData, onRefresh }) => {
@@ -67,20 +61,11 @@ const FallEventsCard = ({ fallsData, onRefresh }) => {
 					Total physical falls · {last7DaysCount} last 7d · {last30DaysCount} last 30d
 				</div>
 				{lastFall ? (
-					<>
-						<div className="d-flex justify-content-center gap-2 mt-1 flex-wrap">
-							<Badge bg={severityVariant(lastFall.severity)}>
-								{lastFall.severity}
-							</Badge>
-							<Badge bg="secondary">
-								{lastFall.source === "iot" ? "IoT" : "Manual"}
-							</Badge>
-						</div>
-						<div className="d-flex justify-content-center align-items-center gap-1 text-dark small fw-semibold mt-2">
-							<FaClock className="text-danger" />
-							<span>Last fall: {formatTime(lastFall.detectedAt)}</span>
-						</div>
-					</>
+					<div className="d-flex justify-content-center gap-2 mt-1 flex-wrap">
+						<Badge bg={severityVariant(lastFall.severity)}>
+							{lastFall.severity}
+						</Badge>
+					</div>
 				) : (
 					<div className="text-success small mt-1">No falls recorded.</div>
 				)}
@@ -100,7 +85,6 @@ const FallEventsCard = ({ fallsData, onRefresh }) => {
 								{ev.note || "Fall logged"}
 							</span>
 							<span className="d-flex align-items-center gap-2 text-muted flex-shrink-0">
-								<span>{formatTime(ev.detectedAt)}</span>
 								{!String(ev._id).startsWith("demo-") && (
 									<Button
 										variant="link"

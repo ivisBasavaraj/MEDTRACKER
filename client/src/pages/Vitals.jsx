@@ -17,11 +17,13 @@ const statusVariant = (status) => {
 		case "Normal":
 			return "success";
 		case "Elevated":
+		case "Medium":
 			return "warning";
 		case "Low":
 			return "info";
 		case "High (Stage 1)":
 		case "High (Stage 2)":
+		case "Hard":
 			return "danger";
 		default:
 			return "secondary";
@@ -31,21 +33,15 @@ const statusVariant = (status) => {
 const severityVariant = (severity) => {
 	switch (severity) {
 		case "high":
+		case "hard":
 			return "danger";
+		case "normal":
+			return "success";
 		case "low":
 			return "info";
 		default:
 			return "warning";
 	}
-};
-
-const formatTime = (value) => {
-	if (!value) return "—";
-	return new Date(value).toLocaleTimeString([], {
-		hour: "2-digit",
-		minute: "2-digit",
-		second: "2-digit",
-	});
 };
 
 const Vitals = () => {
@@ -177,8 +173,6 @@ const Vitals = () => {
 												<th>Reading</th>
 												<th>Pulse</th>
 												<th>Status</th>
-												<th>Source</th>
-												<th>Recorded At</th>
 												<th></th>
 											</tr>
 										</thead>
@@ -196,16 +190,6 @@ const Vitals = () => {
 														<Badge bg={statusVariant(item.status)}>
 															{item.status}
 														</Badge>
-													</td>
-													<td>
-														<Badge bg="secondary">
-															{item.source === "iot"
-																? item.deviceId || "IoT"
-																: "Manual"}
-														</Badge>
-													</td>
-													<td className="small text-muted">
-														{formatTime(item.recordedAt)}
 													</td>
 													<td className="text-end">
 														{!String(item._id).startsWith("demo-") && (
@@ -239,8 +223,6 @@ const Vitals = () => {
 											<tr>
 												<th>Severity</th>
 												<th>Note</th>
-												<th>Source</th>
-												<th>Detected At</th>
 												<th></th>
 											</tr>
 										</thead>
@@ -253,16 +235,6 @@ const Vitals = () => {
 														</Badge>
 													</td>
 													<td>{ev.note || "Fall logged"}</td>
-													<td>
-														<Badge bg="secondary">
-															{ev.source === "iot"
-																? ev.deviceId || "IoT"
-																: "Manual"}
-														</Badge>
-													</td>
-													<td className="small text-muted">
-														{formatTime(ev.detectedAt)}
-													</td>
 													<td className="text-end">
 														{!String(ev._id).startsWith("demo-") && (
 															<Button

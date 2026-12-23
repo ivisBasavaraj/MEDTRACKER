@@ -3,6 +3,7 @@ import "./Navbar.css";
 import { Link } from "react-router-dom";
 import { useAuthContext } from "../hooks/useAuthContext";
 import { FaHeartbeat } from "react-icons/fa";
+import { MdDashboard } from "react-icons/md";
 
 const Navbar = (props) => {
 	const { user } = useAuthContext();
@@ -33,6 +34,13 @@ const Navbar = (props) => {
 								Get Started
 							</Link>
 						</>
+					)}
+
+					{props.buttons && user && !props.hideBrand && (
+						<Link to="/dashboard" className="nav-btn nav-btn-primary">
+							<MdDashboard />
+							<span className="nav-btn-label">Go to Dashboard</span>
+						</Link>
 					)}
 				</nav>
 			</div>
