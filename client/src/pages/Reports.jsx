@@ -177,7 +177,7 @@ const Reports = () => {
 
 	return (
 		<>
-							<Navbar buttons='true' LogButton='true' />
+							<Navbar buttons='true' LogButton='true' hideBrand />
 
 			<div style={{ position: "relative" }}>
 				<Toast
@@ -226,77 +226,97 @@ const Reports = () => {
 					<div className="my-4" id="reports-page-container">
 
 						<div id="reports-container">
-							<div>
-								<h3 className="charts-heading">
-									My Reports <TbReportMedical style={{ fontSize: "30px" }} />
-								</h3>
-							</div>
-							<h2>My Reports</h2>
-							<Form onSubmit={handleSubmit}>
+							<h3 className="charts-heading mt-0">
+								My Reports <TbReportMedical style={{ fontSize: "24px", marginLeft: "6px" }} />
+							</h3>
+							<Form onSubmit={handleSubmit} className="reports-upload-form">
 								<Form.Group controlId="formBasicFile">
-									<Form.Label>Upload a file</Form.Label>
-									<Form.Control type="file" placeholder="Choose a file" onChange={handleFileSelect} />
-									<Form.Text className="text-muted">
-										The file <b>should not exceed 2MB</b> in size.
-									</Form.Text>
-									<Button type="submit" disabled={!isFileSelected} >
-										Upload
-									</Button>
+									<Form.Label className="reports-label">Upload a medical report</Form.Label>
+									<Form.Control type="file" onChange={handleFileSelect} />
+									<div className="d-flex align-items-center justify-content-between gap-2 mt-2 flex-wrap">
+										<Form.Text className="text-muted">
+											Max file size: <strong>2 MB</strong>
+										</Form.Text>
+										<Button
+											type="submit"
+											className="reports-upload-btn"
+											disabled={!isFileSelected}
+										>
+											Upload
+										</Button>
+									</div>
 								</Form.Group>
 							</Form>
-							<h4 className="my-3">All reports</h4>
+							<h4 className="reports-section-title">All reports</h4>
 							{
 								!reports ? (
-									<div className="d-flex justify-content-center">
-									<LoadingCircle />
+									<div className="d-flex justify-content-center py-4">
+										<LoadingCircle />
 									</div>
+								) : reports.length === 0 ? (
+									<p className="text-muted small mb-0">No reports uploaded yet.</p>
 								) : (
-									<ul style={{ listStyle: "none", margin: "0px", padding: "0px" }}>
+									<ul className="reports-list">
 										{reports.map((report, idx) => (
 											<li key={report._id}>
-												<div className="d-flex justify-content-between my-3">
-													<Button id="reports-button" className="d-flex  align-items-center justify-content-between" onClick={() => {
-														setCurrentFile(report);
-														setExtension(report.reportResourceURL.split(".").pop());
-													}}>
-														<span className="">{report.reportName.length <= 20 ? report.reportName : report.reportName.slice(0, 20) + "..."}</span>
-														{/* <Button variant="danger" onClick={()=>handleDelete(report._id,report.reportName)}><AiFillDelete/></Button> */}
-														<OverlayTrigger
-															trigger="click"
-															placement="right"
-															overlay={popover}
-															rootClose
-															flip
-															fallbackPlacements={[
-																"left",
-																"top",
-																"bottom",
-															]}
-															show={
-																showPopup &&
-																clickedIndex === idx
-															}
-															onHide={() => {
-																setShowPopup(false);
-																setClickedIndex(null);
+												<div
+													className={`report-row ${
+														currentFile?._id === report._id ? "active" : ""
+													}`}
+												>
+													<button
+														type="button"
+														id="reports-button"
+														onClick={() => {
+															setCurrentFile(report);
+															setExtension(report.reportResourceURL.split(".").pop());
+														}}
+													>
+														<span className="report-row-icon">
+															{getFileTypeIcon(report.reportName)}
+														</span>
+														<span className="report-row-name" title={report.reportName}>
+															{report.reportName}
+														</span>
+													</button>
+													<OverlayTrigger
+														trigger="click"
+														placement="right"
+														overlay={popover}
+														rootClose
+														flip
+														fallbackPlacements={[
+															"left",
+															"top",
+															"bottom",
+														]}
+														show={
+															showPopup &&
+															clickedIndex === idx
+														}
+														onHide={() => {
+															setShowPopup(false);
+															setClickedIndex(null);
+														}}
+													>
+														<Button
+															onClick={(e) => {
+																e.stopPropagation();
+																handlePopup(
+																	e,
+																	report._id,
+																	report.reportName,
+																	idx
+																);
 															}}
+															variant="outline-danger"
+															size="sm"
+															className="report-delete-btn"
+															title="Delete report"
 														>
-															<Button
-																onClick={(e) => {
-																	handlePopup(
-																		e,
-																		report._id,
-																		report.reportName,
-																		idx
-																	);
-																}}
-																variant="danger"
-															>
-																<AiFillDelete id="delete-button-overlay" />
-															</Button>
-														</OverlayTrigger>
-													</Button>
-
+															<AiFillDelete id="delete-button-overlay" />
+														</Button>
+													</OverlayTrigger>
 												</div>
 											</li>
 										))}
@@ -307,15 +327,12 @@ const Reports = () => {
 						</div>
 						{currentFile ?
 							(
-								<div id="viewer-container" style={{ backgroundColor: "rgb(23,29,61)", color: "white" }} >
-									<div className="d-flex justify-content-between" >
-										<h3>Reports viewer</h3>
-
-
-										<Button variant="success" id="download-button" onClick={() => handleDownloadReport(currentFile)}>
+								<div id="viewer-container">
+									<div className="d-flex align-items-center justify-content-between gap-2">
+										<h3 className="viewer-title">Reports Viewer</h3>
+										<Button variant="success" size="sm" id="download-button" onClick={() => handleDownloadReport(currentFile)}>
 											Download {getFileTypeIcon(currentFile.reportName)}
 										</Button>
-
 									</div>
 									<div id="viewer">
 										{(extension === "pdf" ? (
@@ -340,16 +357,14 @@ const Reports = () => {
 								</div>)
 							:
 							(
-								<div id="viewer-container" style={{ backgroundColor: "rgb(23,29,61)", color: "white" }}>
-									<div className="d-flex justify-content-between" >
-										<h3>Reports viewer</h3>
-
-
+								<div id="viewer-container">
+									<div className="d-flex align-items-center justify-content-between">
+										<h3 className="viewer-title">Reports Viewer</h3>
 									</div>
-									<div className="d-flex justify-content-center align-items-center" style={{ backgroundColor: "rgb(147,148,150,0.3)", width: '100%', minHeight: "20rem" }}>
-										<span style={{ fontSize: "1.2rem" }}><GrSelect />Select a file to view</span>
+									<div className="viewer-empty">
+										<GrSelect className="viewer-empty-icon" />
+										<span>Select a file to view</span>
 									</div>
-
 								</div>
 							)
 						}

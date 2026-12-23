@@ -52,63 +52,54 @@ const Charts = () => {
 		if (!readingValue || !readingDate) {
 			setShowError(true);
 			setRequiredError(true);
-		} else if (readingValue && readingDate) {
-			setRequiredError(false);
+			return;
 		}
+		setRequiredError(false);
 
-		let data = JSON.stringify({
-			testName: readingType,
-			count: readingValue,
-			dateTaken: readingDate,
-		});
-
-		let config = {
-			method: "post",
-			maxBodyLength: Infinity,
-			url: "http://localhost:4000/api/labcounts",
-			headers: {
-				"Content-Type": "application/json",
-				Authorization: `Bearer ${user.token}`,
-			},
-			data: data,
-		};
-
-		axios
-			.request(config)
-			.then((response) => {
-				setShowToast(true);
-				handleFetch();
-			})
-			.catch((error) => {
-				console.log(error);
-				setShowError(true);
-			});
+		try {
+			await axios.post(
+				"http://localhost:4000/api/labcounts",
+				{
+					testName: readingType,
+					count: Number(readingValue),
+					dateTaken: readingDate,
+				},
+				{
+					headers: {
+						"Content-Type": "application/json",
+						Authorization: `Bearer ${user.token}`,
+					},
+				}
+			);
+			setShowToast(true);
+			handleFetch();
+		} catch (error) {
+			console.log(error);
+			setShowError(true);
+		}
 	};
-	const handleFetch = async (e) => {
-		// e.preventDefault();
 
-		const axios = require("axios");
-		let data = JSON.stringify({
-			testName: readingType,
-		});
-		let config = {
-			method: "post",
-			maxBodyLength: Infinity,
-			url: "http://localhost:4000/api/labCounts/type",
-			headers: {
-				"Content-Type": "application/json",
-				Authorization: `Bearer ${user.token}`,
-			},
-			data: data,
-		};
-		axios
-			.request(config)
-			.then((response) => {
-				setFetchedData(response.data);
-			})
-			.catch((error) => {
-				setShowError(true);
-			});
+	const handleFetch = async () => {
+		try {
+			const response = await axios.post(
+				"http://localhost:4000/api/labCounts/type",
+				{ testName: readingType },
+				{
+					headers: {
+						"Content-Type": "application/json",
+						Authorization: `Bearer ${user.token}`,
+					},
+				}
+			);
+			setFetchedData(response.data);
+		} catch (error) {
+			if (error.response?.status === 404) {
+				setFetchedData({ success: true, data: [] });
+			} else {
+				console.log(error);
+				setFetchedData({ success: true, data: [] });
+			}
+		}
 	};
 
 	const handleDelete = async () => {
@@ -169,7 +160,7 @@ const Charts = () => {
 
 	return (
 		<>
-				<Navbar buttons='true' LogButton='true' />
+				<Navbar buttons='true' LogButton='true' hideBrand />
 			
 			<div className="page-container">
 				<Sidenav />
@@ -308,21 +299,22 @@ const Charts = () => {
 
 											<button
 												id="add-value"
-												className="bg-dark d-flex"
+												className="d-flex align-items-center gap-2"
 												onClick={handleSubmit}
 											>
-												<AiFillPlusCircle id="add-icon" />
+												<AiFillPlusCircle id="add-icon" /> Add
 											</button>
 										</div>
 									</Form>
 
 								</div>
 
-								<AllCharts
-									chartData={fetchedData}
-									chartType={readingType}
-
-								/>
+								<div className="charts-panel-card">
+									<AllCharts
+										chartData={fetchedData}
+										chartType={readingType}
+									/>
+								</div>
 							</div>
 						)
 					}
