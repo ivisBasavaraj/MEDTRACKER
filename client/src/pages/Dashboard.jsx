@@ -18,7 +18,7 @@ import { useAuthContext } from "../hooks/useAuthContext";
 import { Toast } from "react-bootstrap";
 import { AiFillPlusCircle } from "react-icons/ai";
 import LoadingCircle from "../components/SkeletonLoaders/LoadingCircle";
-import { FaUserCircle, FaPills, FaChartLine, FaCalendarAlt, FaAward, FaHeartbeat, FaExclamationTriangle } from "react-icons/fa";
+import { FaUserCircle, FaPills, FaChartLine, FaCalendarAlt, FaAward, FaHeartbeat, FaExclamationTriangle, FaFileMedical, FaFire } from "react-icons/fa";
 
 const Dashboard = () => {
 	const { user } = useAuthContext();
@@ -149,10 +149,10 @@ const Dashboard = () => {
 	};
 
 	return (
-		<>
-			<Navbar buttons='true' LogButton='false' />
-			<div id="content">
-				<Sidenav />
+		<div id="content">
+			<Sidenav />
+			<div className="dashboard-content-col">
+				<Navbar buttons='true' LogButton='false' hideBrand />
 				<Toast
 					onClose={() => setShowTaken(false)}
 					bg="success"
@@ -198,95 +198,151 @@ const Dashboard = () => {
 				</Toast>
 
 				<div className="dashboard-main">
-				<div id="user-details">
-					{!userDetails ? (
-						<div className="d-flex justify-content-center align-items-center" style={{ minWidth: "100%" }}>
-							<LoadingCircle />
-						</div>
-					) : (
-						<div className="profile-card">
-							<div className="profile-header">
-								<FaUserCircle className="profile-icon" />
-								<div className="profile-info">
-									<h2>{userDetails?.name}</h2>
-									<p>{userDetails?.email}</p>
+					<div className="dashboard-topbar">
+						<h1 className="dashboard-welcome">
+							Welcome{userDetails?.name ? `, ${userDetails.name}!` : "!"}
+						</h1>
+						{userDetails && (
+							<div className="dashboard-user-pill">
+								<FaUserCircle className="dashboard-user-avatar" />
+								<div className="dashboard-user-meta">
+									<span className="dashboard-user-name">{userDetails.name}</span>
+									<span className="dashboard-user-email">{userDetails.email}</span>
 								</div>
 							</div>
-							<div className="profile-details">
-								<p><strong>Age:</strong> {userDetails?.age}</p>
-								<p><strong>Gender:</strong> {userDetails?.gender ? userDetails.gender[0].toUpperCase() + userDetails.gender.slice(1) : "—"}</p>
-								<p><strong>Height:</strong> {userDetails?.height ? `${userDetails.height} cm` : "—"}</p>
-								<p><strong>Weight:</strong> {userDetails?.weight ? `${userDetails.weight} kg` : "—"}</p>
+						)}
+					</div>
+
+					<div id="user-details" className="dashboard-hero-banner">
+						<svg
+							className="hero-pulse-bg"
+							viewBox="0 0 420 120"
+							fill="none"
+							xmlns="http://www.w3.org/2000/svg"
+							aria-hidden="true"
+						>
+							<path
+								d="M0 64H95L118 28L142 98L170 16L196 86L218 64H420"
+								stroke="#7dd3fc"
+								strokeWidth="5"
+								strokeLinecap="round"
+								strokeLinejoin="round"
+							/>
+						</svg>
+						<div className="dashboard-hero-inner">
+							{!userDetails ? (
+								<div className="d-flex justify-content-center align-items-center w-100 py-2">
+									<LoadingCircle />
+								</div>
+							) : (
+								<div className="profile-card">
+									<div className="profile-header">
+										<FaUserCircle className="profile-icon" />
+										<div className="profile-info">
+											<h2>{userDetails?.name}</h2>
+											<p>{userDetails?.email}</p>
+										</div>
+									</div>
+									<div className="profile-details">
+										<p><strong>Age:</strong> {userDetails?.age}</p>
+										<p><strong>Gender:</strong> {userDetails?.gender ? userDetails.gender[0].toUpperCase() + userDetails.gender.slice(1) : "—"}</p>
+										<p><strong>Height:</strong> {userDetails?.height ? `${userDetails.height} cm` : "—"}</p>
+										<p><strong>Weight:</strong> {userDetails?.weight ? `${userDetails.weight} kg` : "—"}</p>
+									</div>
+									<div className="badge-container">
+										<FaAward className="badge-icon" />
+										<p>Gold Member</p>
+									</div>
+								</div>
+							)}
+						</div>
+					</div>
+
+					<div id="dash-components" className="dashboard-grid-container">
+						<div className="dashboard-card">
+							<h3>
+								<span className="card-icon-badge badge-green"><FaPills /></span>
+								Medication List
+							</h3>
+							<div className="dashboard-card-body">
+								<TabList fetchedMedicineData={fetchedMedicinesData} handleFetch={handleFetch} showTaken={showTaken} setShowTaken={setShowTaken} setTabletName={setTabletName} handleAddLogs={handleAddLogs} />
 							</div>
-							<div className="badge-container">
-								<FaAward className="badge-icon" />
-								<p>Gold Member</p>
+						</div>
+
+						<div className="dashboard-card">
+							<h3>
+								<span className="card-icon-badge badge-cyan"><FaPills /></span>
+								Medication Stock
+							</h3>
+							<div className="dashboard-card-body">
+								<TabStock fetchedMedicineData={fetchedMedicinesData} handleFetch={handleFetch} showTaken={showTaken} setShowTaken={setShowTaken} setTabletName={setTabletName} handleAddLogs={handleAddLogs} />
 							</div>
 						</div>
-					)}
+
+						<div className="dashboard-card">
+							<h3>
+								<span className="card-icon-badge badge-purple"><FaFileMedical /></span>
+								Prescriptions
+							</h3>
+							<div className="dashboard-card-body">
+								<Prescription fetchedReportsData={fetchedReportsData} />
+							</div>
+						</div>
+
+						<div className="dashboard-card">
+							<h3>
+								<span className="card-icon-badge badge-blue"><FaChartLine /></span>
+								Charts
+							</h3>
+							<div className="dashboard-card-body align-items-center justify-content-center">
+								{!displayedChartData ? <LoadingCircle /> : <AllCharts chartData={displayedChartData} chartType={readingType} width={300} height={190} />}
+							</div>
+						</div>
+
+						<div className="dashboard-card">
+							<h3>
+								<span className="card-icon-badge badge-blue"><FaCalendarAlt /></span>
+								Appointments
+							</h3>
+							<div className="dashboard-card-body">
+								{!appointments ? <LoadingCircle /> : <Calendar appointments={appointments} />}
+							</div>
+						</div>
+
+						<div className="dashboard-card">
+							<h3>
+								<span className="card-icon-badge badge-amber"><FaFire /></span>
+								Streaks
+							</h3>
+							<div className="dashboard-card-body">
+								<Streaks setShowAlreadyAddedToast={setShowAlreadyAddedToast} setShowStreakAddedToast={setShowStreakAddedToast} />
+							</div>
+						</div>
+
+						<div className="dashboard-card dashboard-card-wide">
+							<h3>
+								<span className="card-icon-badge badge-rose"><FaHeartbeat /></span>
+								Blood Pressure
+							</h3>
+							<div className="dashboard-card-body">
+								{!displayedBpData ? <LoadingCircle /> : <BloodPressureCard bpData={displayedBpData} onRefresh={handleFetch} />}
+							</div>
+						</div>
+
+						<div className="dashboard-card dashboard-card-wide">
+							<h3>
+								<span className="card-icon-badge badge-amber"><FaExclamationTriangle /></span>
+								Physical Falls
+							</h3>
+							<div className="dashboard-card-body">
+								{!displayedFallsData ? <LoadingCircle /> : <FallEventsCard fallsData={displayedFallsData} onRefresh={handleFetch} />}
+							</div>
+						</div>
+					</div>
 				</div>
-
-				<div id="dash-components" className="dashboard-grid-container">
-					<div className="dashboard-card">
-						<h3><FaPills /> Medication List</h3>
-						<div className="dashboard-card-body">
-							<TabList fetchedMedicineData={fetchedMedicinesData} handleFetch={handleFetch} showTaken={showTaken} setShowTaken={setShowTaken} setTabletName={setTabletName} handleAddLogs={handleAddLogs} />
-						</div>
-					</div>
-
-					<div className="dashboard-card">
-						<h3><FaPills /> Medication Stock</h3>
-						<div className="dashboard-card-body">
-							<TabStock fetchedMedicineData={fetchedMedicinesData} handleFetch={handleFetch} showTaken={showTaken} setShowTaken={setShowTaken} setTabletName={setTabletName} handleAddLogs={handleAddLogs} />
-						</div>
-					</div>
-
-					<div className="dashboard-card">
-						<h3>Prescriptions</h3>
-						<div className="dashboard-card-body">
-							<Prescription fetchedReportsData={fetchedReportsData} />
-						</div>
-					</div>
-
-					<div className="dashboard-card">
-						<h3><FaChartLine /> Charts</h3>
-						<div className="dashboard-card-body align-items-center justify-content-center">
-							{!displayedChartData ? <LoadingCircle /> : <AllCharts chartData={displayedChartData} chartType={readingType} width={300} height={190} />}
-						</div>
-					</div>
-
-					<div className="dashboard-card">
-						<h3><FaCalendarAlt /> Appointments</h3>
-						<div className="dashboard-card-body">
-							{!appointments ? <LoadingCircle /> : <Calendar appointments={appointments} />}
-						</div>
-					</div>
-
-					<div className="dashboard-card">
-						<h3>Streaks</h3>
-						<div className="dashboard-card-body">
-							<Streaks setShowAlreadyAddedToast={setShowAlreadyAddedToast} setShowStreakAddedToast={setShowStreakAddedToast} />
-						</div>
-					</div>
-
-					<div className="dashboard-card dashboard-card-wide dashboard-card-danger">
-						<h3><FaHeartbeat /> Blood Pressure</h3>
-						<div className="dashboard-card-body">
-							{!displayedBpData ? <LoadingCircle /> : <BloodPressureCard bpData={displayedBpData} onRefresh={handleFetch} />}
-						</div>
-					</div>
-
-					<div className="dashboard-card dashboard-card-wide dashboard-card-danger">
-						<h3><FaExclamationTriangle /> Physical Falls</h3>
-						<div className="dashboard-card-body">
-							{!displayedFallsData ? <LoadingCircle /> : <FallEventsCard fallsData={displayedFallsData} onRefresh={handleFetch} />}
-						</div>
-					</div>
-				</div>
-				</div>
+				<Footer onAboutClick={handleAboutDemoClick} />
 			</div>
-			<Footer onAboutClick={handleAboutDemoClick} />
-		</>
+		</div>
 	);
 };
 

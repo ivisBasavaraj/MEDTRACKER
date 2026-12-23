@@ -60,7 +60,7 @@ const {user} = useAuthContext();
     // ]
     return (
         <>
-            <Navbar buttons='true' LogButton='false' />
+            <Navbar buttons='true' LogButton='false' hideBrand />
 
             <div className="d-flex" style={{minHeight:"100vh"}}>
                 <Sidenav />
