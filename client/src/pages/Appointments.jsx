@@ -219,7 +219,7 @@ const Appointments = () => {
 					</Toast>
 				</div>
 
-				<Navbar buttons='true' LogButton='true' />
+				<Navbar buttons='true' LogButton='true' hideBrand />
 
 				<div className="page-container" > 
 				<Sidenav />
