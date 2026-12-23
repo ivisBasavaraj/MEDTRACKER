@@ -20,6 +20,9 @@ import Contact  from "./pages/Contact";
 import Reports from "./pages/Reports";
 import Logs from "./pages/Logs";
 import Vitals from "./pages/Vitals";
+import AIReportAnalysis from "./pages/AIReportAnalysis";
+import PatientProfile from "./pages/PatientProfile";
+import EmergencyAlerts from "./pages/EmergencyAlerts";
 
 
 const App = () => {
@@ -94,6 +97,18 @@ const App = () => {
 				<Route
 					path="/vitals"
 					element={user ? <Vitals /> : <Navigate to="/login" />}
+				/>
+				<Route
+					path="/ai-analysis"
+					element={user ? <AIReportAnalysis /> : <Navigate to="/login" />}
+				/>
+				<Route
+					path="/profile"
+					element={user ? <PatientProfile /> : <Navigate to="/login" />}
+				/>
+				<Route
+					path="/alerts"
+					element={user ? <EmergencyAlerts /> : <Navigate to="/login" />}
 				/>
         <Route path="/error" element={<ErrorPage />} />
         <Route path="*" element={<ErrorPageLink />} />
