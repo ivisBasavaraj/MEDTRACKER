@@ -142,57 +142,40 @@ const TabletManager = () => {
 
 	return (
 		<>
-							<Navbar buttons='true' LogButton='true' />
+							<Navbar buttons='true' LogButton='true' hideBrand />
 
 			<div className='page-container'>
 				<Sidenav />
-				<div style={{ width: "100%" }}>
-					<h3 id='medicines-heading'>Medicine Manager</h3>
-
-					{
-
-						scrollPosition !== 0 ? (
-							<L to={'#'}><BsArrowUpSquareFill id='back-to-top' /></L>
-						) : ""
-					}
-
-
-
-					<div ref={tempRef} className='d-flex flex-row justify-content-evenly medicines-container'>
-						{/* 
-        <div>
-          <UpcomingDose />
-
-
-        </div> */}
-
-						<div id='medicines-table' className='d-flex flex-column' >
-
-							<div className='d-flex my-3'>
-								{
-									!fetchedData ? (<></>) : (
-										<AddMedicineModal
-											setName={setName}
-											setQuantity={setQuantity}
-											setExpiry={setExpiry}
-											setFrequency={setFrequency}
-											checkboxesRef={checkboxesRef}
-											handleSubmit={handleSubmit}
-											error={nameError}
-										/>
-									)
-								}
-
-
-							</div>
-
-							<div>
-								<AllMedicinesTable fetchedData={fetchedData} setDeleteCalled={setDeleteCalled} deleteCalled={deleteCalled} />
-							</div>
-
+				<div className='medicines-main-col'>
+					<div className='medicines-header-row'>
+						<div>
+							<h2 className='medicines-page-title'>Medicine Manager</h2>
+							<p className='medicines-page-subtitle'>
+								Manage daily medications, stock quantities, expiry dates, and dose schedules.
+							</p>
 						</div>
+						{fetchedData && (
+							<AddMedicineModal
+								setName={setName}
+								setQuantity={setQuantity}
+								setExpiry={setExpiry}
+								setFrequency={setFrequency}
+								checkboxesRef={checkboxesRef}
+								handleSubmit={handleSubmit}
+								error={nameError}
+							/>
+						)}
+					</div>
 
-					</div >
+					{scrollPosition !== 0 ? (
+						<L to={'#'}><BsArrowUpSquareFill id='back-to-top' /></L>
+					) : ""}
+
+					<div ref={tempRef} className='medicines-container'>
+						<div id='medicines-table' className='medicines-card'>
+							<AllMedicinesTable fetchedData={fetchedData} setDeleteCalled={setDeleteCalled} deleteCalled={deleteCalled} />
+						</div>
+					</div>
 
 					<div id='toasts' style={{ position: "fixed", zIndex: "10", top: "3%", right: "3%" }}>
 
