@@ -19,7 +19,7 @@ const fallEventSchema = new Schema(
 		},
 		severity: {
 			type: String,
-			enum: ["low", "medium", "high"],
+			enum: ["normal", "low", "medium", "high", "hard"],
 			default: "medium",
 		},
 		note: {

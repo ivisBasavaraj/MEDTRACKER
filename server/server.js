@@ -20,6 +20,7 @@ const streakRoutes = require("./routes/streakRoutes");
 const logRoutes = require("./routes/logRoutes");
 const vitalsRoutes = require("./routes/vitalsRoutes");
 const hospitalRoutes = require("./routes/hospitalRoutes");
+const iotRoutes = require("./routes/iotRoutes");
 
 // middleware
 app.use(express.json());
@@ -41,6 +42,7 @@ app.use("/api/streaks", streakRoutes);
 app.use("/api/logs", logRoutes);
 app.use("/api/vitals", vitalsRoutes);
 app.use("/api/hospitals", hospitalRoutes);
+app.use("/api/iot", iotRoutes);
 
 // connect to db
 mongoose

@@ -85,17 +85,15 @@ const FallEventsCard = ({ fallsData, onRefresh }) => {
 								{ev.note || "Fall logged"}
 							</span>
 							<span className="d-flex align-items-center gap-2 text-muted flex-shrink-0">
-								{!String(ev._id).startsWith("demo-") && (
-									<Button
-										variant="link"
-										size="sm"
-										className="p-0 text-danger"
-										title="Remove fall event"
-										onClick={() => handleDelete(ev._id)}
-									>
-										<FaTrash />
-									</Button>
-								)}
+								<Button
+									variant="link"
+									size="sm"
+									className="p-0 text-danger"
+									title="Remove fall event"
+									onClick={() => handleDelete(ev._id)}
+								>
+									<FaTrash />
+								</Button>
 							</span>
 						</div>
 					))}
