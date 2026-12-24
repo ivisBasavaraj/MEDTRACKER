@@ -8,13 +8,13 @@ import Calendar from "../components/Calendar";
 import Streaks from "../components/Streaks";
 import BloodPressureCard from "../components/BloodPressureCard";
 import FallEventsCard from "../components/FallEventsCard";
-import { getDemoBpData, getDemoFallsData, getDemoBloodSugarData, MAX_DEMO_STEPS } from "../data/demoVitals";
 import Tips from "../components/Tips";
 import { useState, useEffect } from "react";
 import AllCharts from '../components/Charts';
 import Footer from '../components/Footer';
 import Navbar from '../components/Navbar';
 import { useAuthContext } from "../hooks/useAuthContext";
+import { useVitalsStream } from "../hooks/useVitalsStream";
 import { Toast } from "react-bootstrap";
 import { AiFillPlusCircle } from "react-icons/ai";
 import LoadingCircle from "../components/SkeletonLoaders/LoadingCircle";
@@ -30,15 +30,6 @@ const Dashboard = () => {
 	const [fetchedReportsData, setFetchedReportsData] = useState(null);
 	const [bpData, setBpData] = useState(null);
 	const [fallsData, setFallsData] = useState(null);
-	const [demoStep, setDemoStep] = useState(0);
-
-	const displayedBpData = demoStep > 0 ? getDemoBpData(demoStep) : bpData;
-	const displayedFallsData = demoStep > 0 ? getDemoFallsData(demoStep) : fallsData;
-	const displayedChartData = demoStep > 0 ? getDemoBloodSugarData(demoStep) : fetchedChartData;
-
-	const handleAboutDemoClick = () => {
-		setDemoStep((prev) => (prev >= MAX_DEMO_STEPS ? 0 : prev + 1));
-	};
 	const [showTaken, setShowTaken] = useState(false);
 	const [tabletName, setTabletName] = useState(null);
 	const [showAlreadyAddedToast, setShowAlreadyAddedToast] = useState(false);
@@ -47,6 +38,10 @@ const Dashboard = () => {
 	useEffect(() => {
 		handleFetch();
 	}, []);
+
+	useVitalsStream(user?.token, () => {
+		handleFetch();
+	});
 
 	const handleFetch = async () => {
 		const axios = require("axios");
@@ -295,7 +290,7 @@ const Dashboard = () => {
 								Charts
 							</h3>
 							<div className="dashboard-card-body align-items-center justify-content-center">
-								{!displayedChartData ? <LoadingCircle /> : <AllCharts chartData={displayedChartData} chartType={readingType} width={300} height={190} />}
+								{!fetchedChartData ? <LoadingCircle /> : <AllCharts chartData={fetchedChartData} chartType={readingType} width={300} height={190} />}
 							</div>
 						</div>
 
@@ -325,7 +320,7 @@ const Dashboard = () => {
 								Blood Pressure
 							</h3>
 							<div className="dashboard-card-body">
-								{!displayedBpData ? <LoadingCircle /> : <BloodPressureCard bpData={displayedBpData} onRefresh={handleFetch} />}
+								{!bpData ? <LoadingCircle /> : <BloodPressureCard bpData={bpData} onRefresh={handleFetch} />}
 							</div>
 						</div>
 
@@ -335,12 +330,12 @@ const Dashboard = () => {
 								Physical Falls
 							</h3>
 							<div className="dashboard-card-body">
-								{!displayedFallsData ? <LoadingCircle /> : <FallEventsCard fallsData={displayedFallsData} onRefresh={handleFetch} />}
+								{!fallsData ? <LoadingCircle /> : <FallEventsCard fallsData={fallsData} onRefresh={handleFetch} />}
 							</div>
 						</div>
 					</div>
 				</div>
-				<Footer onAboutClick={handleAboutDemoClick} />
+				<Footer />
 			</div>
 		</div>
 	);

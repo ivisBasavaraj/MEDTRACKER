@@ -77,17 +77,15 @@ const BloodPressureCard = ({ bpData, onRefresh }) => {
 								{item.pulse != null ? ` · ${item.pulse} bpm` : ""}
 							</span>
 							<span className="d-flex align-items-center gap-2 text-muted">
-								{!String(item._id).startsWith("demo-") && (
-									<Button
-										variant="link"
-										size="sm"
-										className="p-0 text-danger"
-										title="Delete reading"
-										onClick={() => handleDelete(item._id)}
-									>
-										<FaTrash />
-									</Button>
-								)}
+								<Button
+									variant="link"
+									size="sm"
+									className="p-0 text-danger"
+									title="Delete reading"
+									onClick={() => handleDelete(item._id)}
+								>
+									<FaTrash />
+								</Button>
 							</span>
 						</div>
 					))}

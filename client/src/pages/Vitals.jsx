@@ -8,8 +8,8 @@ import Footer from "../components/Footer";
 import BloodPressureCard from "../components/BloodPressureCard";
 import FallEventsCard from "../components/FallEventsCard";
 import LoadingCircle from "../components/SkeletonLoaders/LoadingCircle";
-import { getDemoBpData, getDemoFallsData, MAX_DEMO_STEPS } from "../data/demoVitals";
 import { useAuthContext } from "../hooks/useAuthContext";
+import { useVitalsStream } from "../hooks/useVitalsStream";
 import "./vitals.css";
 
 const statusVariant = (status) => {
@@ -48,15 +48,7 @@ const Vitals = () => {
 	const { user } = useAuthContext();
 	const [bpData, setBpData] = useState(null);
 	const [fallsData, setFallsData] = useState(null);
-	const [demoStep, setDemoStep] = useState(0);
 	const [error, setError] = useState("");
-
-	const displayedBpData = demoStep > 0 ? getDemoBpData(demoStep) : bpData;
-	const displayedFallsData = demoStep > 0 ? getDemoFallsData(demoStep) : fallsData;
-
-	const handleAboutDemoClick = () => {
-		setDemoStep((prev) => (prev >= MAX_DEMO_STEPS ? 0 : prev + 1));
-	};
 
 	const fetchVitals = useCallback(async () => {
 		if (!user?.token) return;
@@ -89,6 +81,10 @@ const Vitals = () => {
 		fetchVitals();
 	}, [fetchVitals]);
 
+	useVitalsStream(user?.token, () => {
+		fetchVitals();
+	});
+
 	const handleDeleteBP = async (id) => {
 		try {
 			await axios.delete(`http://localhost:4000/api/vitals/bp/${id}`, {
@@ -111,8 +107,8 @@ const Vitals = () => {
 		}
 	};
 
-	const bpHistory = displayedBpData?.history || [];
-	const fallEvents = displayedFallsData?.events || [];
+	const bpHistory = bpData?.history || [];
+	const fallEvents = fallsData?.events || [];
 
 	return (
 		<>
@@ -138,10 +134,10 @@ const Vitals = () => {
 								<FaHeartbeat className="text-danger" /> Blood Pressure
 							</h3>
 							<div className="vitals-card-body">
-								{!displayedBpData ? (
+								{!bpData ? (
 									<LoadingCircle />
 								) : (
-									<BloodPressureCard bpData={displayedBpData} onRefresh={fetchVitals} />
+									<BloodPressureCard bpData={bpData} onRefresh={fetchVitals} />
 								)}
 							</div>
 						</div>
@@ -151,10 +147,10 @@ const Vitals = () => {
 								<FaExclamationTriangle className="text-danger" /> Physical Falls
 							</h3>
 							<div className="vitals-card-body">
-								{!displayedFallsData ? (
+								{!fallsData ? (
 									<LoadingCircle />
 								) : (
-									<FallEventsCard fallsData={displayedFallsData} onRefresh={fetchVitals} />
+									<FallEventsCard fallsData={fallsData} onRefresh={fetchVitals} />
 								)}
 							</div>
 						</div>
@@ -192,17 +188,15 @@ const Vitals = () => {
 														</Badge>
 													</td>
 													<td className="text-end">
-														{!String(item._id).startsWith("demo-") && (
-															<Button
-																variant="link"
-																size="sm"
-																className="p-0 text-danger"
-																title="Delete reading"
-																onClick={() => handleDeleteBP(item._id)}
-															>
-																<FaTrash />
-															</Button>
-														)}
+														<Button
+															variant="link"
+															size="sm"
+															className="p-0 text-danger"
+															title="Delete reading"
+															onClick={() => handleDeleteBP(item._id)}
+														>
+															<FaTrash />
+														</Button>
 													</td>
 												</tr>
 											))}
@@ -236,17 +230,15 @@ const Vitals = () => {
 													</td>
 													<td>{ev.note || "Fall logged"}</td>
 													<td className="text-end">
-														{!String(ev._id).startsWith("demo-") && (
-															<Button
-																variant="link"
-																size="sm"
-																className="p-0 text-danger"
-																title="Delete fall event"
-																onClick={() => handleDeleteFall(ev._id)}
-															>
-																<FaTrash />
-															</Button>
-														)}
+														<Button
+															variant="link"
+															size="sm"
+															className="p-0 text-danger"
+															title="Delete fall event"
+															onClick={() => handleDeleteFall(ev._id)}
+														>
+															<FaTrash />
+														</Button>
 													</td>
 												</tr>
 											))}
@@ -258,7 +250,7 @@ const Vitals = () => {
 					</div>
 				</main>
 			</div>
-			<Footer onAboutClick={handleAboutDemoClick} />
+			<Footer />
 		</>
 	);
 };
