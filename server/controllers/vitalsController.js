@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
 const BloodPressure = require("../models/bloodPressureModel");
 const FallEvent = require("../models/fallEventModel");
+const { getLatest } = require("../utils/piTelemetryStore");
 
 const classifyBP = (systolic, diastolic) => {
 	if (systolic < 90 || diastolic < 60) return "Low";
@@ -121,6 +122,11 @@ const getFalls = async (req, res) => {
 	}
 };
 
+// GET /api/vitals/device — most recent Raspberry Pi display state (in-memory)
+const getPiTelemetry = (req, res) => {
+	res.status(200).json({ latest: getLatest(req.user._id.toString()) });
+};
+
 // POST /api/vitals/falls — log a physical fall event
 const createFall = async (req, res) => {
 	try {
@@ -170,4 +176,5 @@ module.exports = {
 	getFalls,
 	createFall,
 	deleteFall,
+	getPiTelemetry,
 };

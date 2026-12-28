@@ -6,6 +6,7 @@ const {
 	getFalls,
 	createFall,
 	deleteFall,
+	getPiTelemetry,
 } = require("../controllers/vitalsController");
 const requireAuth = require("../middleware/requireAuth");
 
@@ -22,5 +23,6 @@ router.delete("/bp/:id", deleteBloodPressure);
 router.get("/falls", getFalls);
 router.post("/falls", createFall);
 router.delete("/falls/:id", deleteFall);
+router.get("/device", getPiTelemetry);
 
 module.exports = router;

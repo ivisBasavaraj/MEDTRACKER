@@ -19,6 +19,9 @@ import { Toast } from "react-bootstrap";
 import { AiFillPlusCircle } from "react-icons/ai";
 import LoadingCircle from "../components/SkeletonLoaders/LoadingCircle";
 import { FaUserCircle, FaPills, FaChartLine, FaCalendarAlt, FaAward, FaHeartbeat, FaExclamationTriangle, FaFileMedical, FaFire } from "react-icons/fa";
+import PiTelemetryCard from "../components/PiTelemetryCard";
+import PulseRateCard, { addPulseReading } from "../components/PulseRateCard";
+import { API_URL } from "../utils/api";
 
 const Dashboard = () => {
 	const { user } = useAuthContext();
@@ -30,6 +33,9 @@ const Dashboard = () => {
 	const [fetchedReportsData, setFetchedReportsData] = useState(null);
 	const [bpData, setBpData] = useState(null);
 	const [fallsData, setFallsData] = useState(null);
+	const [piTelemetry, setPiTelemetry] = useState(null);
+	const [pulseHistory, setPulseHistory] = useState([]);
+	const [piTelemetryError, setPiTelemetryError] = useState(false);
 	const [showTaken, setShowTaken] = useState(false);
 	const [tabletName, setTabletName] = useState(null);
 	const [showAlreadyAddedToast, setShowAlreadyAddedToast] = useState(false);
@@ -39,7 +45,13 @@ const Dashboard = () => {
 		handleFetch();
 	}, []);
 
-	useVitalsStream(user?.token, () => {
+	useVitalsStream(user?.token, (update) => {
+		if (update?.type === "pi_telemetry") {
+			setPiTelemetry({ latest: update.data });
+			setPulseHistory((history) => addPulseReading(history, update.data));
+			setPiTelemetryError(false);
+			return;
+		}
 		handleFetch();
 	});
 
@@ -108,8 +120,12 @@ const Dashboard = () => {
 				Authorization: `Bearer ${user.token}`,
 			},
 		};
+		const configPiTelemetry = {
+			method: "get", url: `${API_URL}/api/vitals/device`,
+			headers: { Authorization: `Bearer ${user.token}` },
+		};
 
-		const [chartsRes, userRes, medicinesRes, reportsRes, appointmentsRes, bpRes, fallsRes] =
+		const [chartsRes, userRes, medicinesRes, reportsRes, appointmentsRes, bpRes, fallsRes, piRes] =
 			await Promise.allSettled([
 				axios.request(configCharts),
 				axios.request(configUser),
@@ -118,6 +134,7 @@ const Dashboard = () => {
 				axios.request(configAppointments),
 				axios.request(configBP),
 				axios.request(configFalls),
+				axios.request(configPiTelemetry),
 			]);
 
 		if (chartsRes.status === "fulfilled") {
@@ -131,6 +148,11 @@ const Dashboard = () => {
 		if (appointmentsRes.status === "fulfilled") setAppointments(appointmentsRes.value.data);
 		if (bpRes.status === "fulfilled") setBpData(bpRes.value.data);
 		if (fallsRes.status === "fulfilled") setFallsData(fallsRes.value.data);
+		if (piRes.status === "fulfilled") {
+			setPiTelemetry(piRes.value.data);
+			setPulseHistory((history) => addPulseReading(history, piRes.value.data?.latest || piRes.value.data));
+			setPiTelemetryError(false);
+		} else setPiTelemetryError(true);
 	};
 
 	const handleAddLogs = async (medName) => {
@@ -254,6 +276,12 @@ const Dashboard = () => {
 					</div>
 
 					<div id="dash-components" className="dashboard-grid-container">
+						<div className="dashboard-card dashboard-card-pi">
+							<PiTelemetryCard telemetry={piTelemetry} loading={!piTelemetry && !piTelemetryError} error={piTelemetryError} />
+						</div>
+						<div className="dashboard-card dashboard-card-pulse">
+							<PulseRateCard telemetry={piTelemetry} history={pulseHistory} loading={!piTelemetry && !piTelemetryError} error={piTelemetryError} />
+						</div>
 						<div className="dashboard-card">
 							<h3>
 								<span className="card-icon-badge badge-green"><FaPills /></span>

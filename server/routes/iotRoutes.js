@@ -6,6 +6,7 @@ const {
 	ingestFallEvent,
 	ingestBloodSugar,
 	ingestTelemetry,
+	ingestPiTelemetry,
 	streamVitals,
 } = require("../controllers/iotController");
 
@@ -20,5 +21,6 @@ router.post("/bp", requireIotAuth, ingestBloodPressure);
 router.post("/falls", requireIotAuth, ingestFallEvent);
 router.post("/blood-sugar", requireIotAuth, ingestBloodSugar);
 router.post("/telemetry", requireIotAuth, ingestTelemetry);
+router.post("/pi-telemetry", requireIotAuth, ingestPiTelemetry);
 
 module.exports = router;

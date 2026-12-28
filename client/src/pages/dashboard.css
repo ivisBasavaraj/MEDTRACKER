@@ -245,6 +245,18 @@
     min-height: 235px;
 }
 
+.dashboard-card-pi {
+    grid-column: span 2;
+    background: linear-gradient(145deg, #ffffff 0%, #f4f9ff 100%);
+    border-color: #cfe4fa;
+}
+
+.dashboard-card-pulse {
+    grid-column: span 2;
+    background: linear-gradient(145deg, #ffffff 0%, #f3fbfb 100%);
+    border-color: #cde7e8;
+}
+
 .dashboard-card > h3 {
     display: flex;
     align-items: center;

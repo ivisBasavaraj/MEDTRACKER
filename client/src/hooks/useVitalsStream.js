@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
+import { API_URL } from "../utils/api";
 
-const STREAM_URL = "http://localhost:4000/api/iot/stream";
+const STREAM_URL = `${API_URL}/api/iot/stream`;
 
 /**
  * Opens a real-time Server-Sent Events (SSE) connection for the signed-in patient
